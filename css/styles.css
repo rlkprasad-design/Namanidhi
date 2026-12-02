@@ -879,3 +879,64 @@ h1, h2, h3, .display {
   html, body { font-size: 17px; }
   .grid-frame { border-radius: 18px 18px 8px 8px; padding: 12px; }
 }
+
+/* ---- Paramapada Sopanam (devotional Snakes and Ladders) ---- */
+.lad-howto { text-align: center; max-width: 34em; margin: 0 auto 18px; line-height: 1.6; }
+.lad-menu-buttons { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: 0 auto; }
+.lad-players { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.lad-player { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 2px solid rgba(240, 210, 139, 0.35); font-size: 0.9rem; }
+.lad-player.active { border-color: var(--gold); background: rgba(201, 150, 46, 0.2); }
+.lad-pname { font-weight: 700; }
+.lad-ppos { opacity: 0.8; }
+.lad-status { text-align: center; min-height: 3em; margin: 4px 0 10px; color: var(--gold-light); font-size: 1.05rem; }
+.lad-board-wrap { width: min(100%, 560px, 62vh); margin: 0 auto 34px; }
+.lad-board { position: relative; width: 100%; aspect-ratio: 1; container-type: inline-size; border: 3px solid var(--gold); border-radius: 10px; background: var(--cream); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+.lad-cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); }
+.lad-cell { position: relative; background: #fbf3e1; color: var(--maroon); border: 0.5px solid rgba(122, 31, 43, 0.12); }
+.lad-cell.alt { background: #f1e3c1; }
+.lad-cell.nama { background: #f6dba0; }
+.lad-cell.final { background: #f0d28b; box-shadow: inset 0 0 0 2px var(--gold); }
+.lad-num { position: absolute; top: 2px; left: 3px; font-size: 2.6cqw; font-weight: 700; opacity: 0.7; line-height: 1; font-family: system-ui, sans-serif; }
+.lad-lotus { position: absolute; right: 8%; bottom: 8%; width: 46%; height: 46%; }
+.lad-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lad-rail { stroke: #7a4a10; stroke-width: 0.8; stroke-linecap: round; }
+.lad-rung { stroke: #a8741f; stroke-width: 0.6; stroke-linecap: round; }
+.lad-snake-outline { fill: none; stroke: #0f3320; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.lad-snake-body { fill: none; stroke: #4aa56b; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.lad-snake-head { fill: #0f3320; }
+.lad-tokens { position: absolute; inset: 0; }
+.lad-token-wrap { position: absolute; width: 5.6%; aspect-ratio: 1; transform: translate(-50%, -50%); transition: left 0.17s ease, top 0.17s ease; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); display: inline-block; }
+.lad-token-wrap.jumping { transition: left 0.7s ease-in-out, top 0.7s ease-in-out; }
+.lad-token-wrap.small { position: static; width: 26px; transform: none; transition: none; flex: none; }
+.lad-token { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 800; font-size: 3.1cqw; font-family: system-ui, sans-serif; }
+.lad-token-wrap.small .lad-token { font-size: 13px; }
+.lad-token.circle { border-radius: 50%; }
+.lad-token.square { border-radius: 18%; }
+.lad-token.triangle { clip-path: polygon(50% 4%, 97% 92%, 3% 92%); padding-top: 22%; }
+.lad-token.diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.lad-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 14px; }
+.lad-die { width: 64px; height: 64px; padding: 8px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); background: var(--cream); border-radius: 14px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); flex: none; }
+.lad-die .pip { width: 100%; height: 100%; border-radius: 50%; background: transparent; }
+.lad-die .pip.on { background: var(--maroon); transform: scale(0.8); }
+.lad-roll { min-width: 190px; }
+.lad-roll:disabled { opacity: 0.55; cursor: default; }
+.lad-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(30, 6, 10, 0.78); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.lad-card { width: min(100%, 520px); max-height: 100%; overflow-y: auto; background: var(--deep-maroon); border: 3px solid var(--gold); border-radius: 20px; padding: 22px 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); text-align: center; }
+.lad-intro { color: var(--gold-light); margin: 0 0 12px; }
+.lad-q-title { opacity: 0.85; margin: 0 0 4px; font-size: 0.95rem; }
+.lad-q-meaning { font-size: 1.15rem; font-weight: 700; margin: 0 0 16px; line-height: 1.5; }
+.lad-options { display: flex; flex-direction: column; gap: 10px; }
+.lad-option { width: 100%; }
+.lad-option.right { background: var(--found); border-color: var(--found); color: #fff; opacity: 1; }
+.lad-option.wrong { background: var(--wrong); border-color: var(--wrong); color: #fff; opacity: 1; }
+.lad-option:disabled { opacity: 0.7; cursor: default; }
+.lad-feedback { min-height: 1.6em; margin: 12px 0 4px; font-weight: 700; color: var(--gold-light); }
+.lad-key { text-align: left; }
+.lad-key h2 { font-size: 1.3rem; margin: 8px 0; text-align: center; }
+.lad-key ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 10px; }
+.lad-key li { font-size: 0.95rem; line-height: 1.45; }
+.lad-key-squares { opacity: 0.7; font-size: 0.85rem; margin-left: 6px; font-family: system-ui, sans-serif; }
+.lad-win h2 { font-size: 1.5rem; margin: 0 0 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .lad-token-wrap, .lad-token-wrap.jumping { transition: none; }
+}

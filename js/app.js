@@ -28,6 +28,7 @@ import {
 } from './supabase-client.js';
 import { t, getLang, setLang, LANGUAGES, DEFAULT_LANGUAGE } from './i18n.js';
 import { saveRecording, getRecording, deleteRecording } from './recordings.js';
+import { showLaddersMenu } from './ladders.js';
 
 const root = document.getElementById('app');
 
@@ -571,6 +572,10 @@ function showHome() {
           <div class="display">${t('likhitaJapamTitle')}</div>
           <div class="sub">${t('likhitaJapamSub')}</div>
         </button>
+        <button type="button" class="mode-btn" data-mode="ladders">
+          <div class="display">${t('laddersTitle')}</div>
+          <div class="sub">${t('laddersSub')}</div>
+        </button>
       </div>
       <div class="btn-row" style="margin-top:28px;">
         <button type="button" class="btn btn-secondary" data-scoreboard>${t('scoreboardBtn')}</button>
@@ -582,6 +587,7 @@ function showHome() {
   screen.prepend(topBar());
   screen.querySelector('[data-mode="nama-nidhi"]').addEventListener('click', showNamaGuptaNidhiHub);
   screen.querySelector('[data-mode="likhita-japam"]').addEventListener('click', showJapamNamePicker);
+  screen.querySelector('[data-mode="ladders"]').addEventListener('click', showLadders);
   screen.querySelector('[data-mode="todays-puzzle"]').addEventListener('click', showTodaysPuzzle);
   screen.querySelector('[data-scoreboard]').addEventListener('click', showScoreboard);
   screen.querySelector('[data-about]').addEventListener('click', () => showIntro(showHome));
@@ -608,6 +614,15 @@ function showHome() {
       statsEl.hidden = !shown;
     });
   }
+}
+
+// Paramapada Sopanam (devotional Snakes and Ladders) lives in ladders.js;
+// it borrows this file's screen helpers through a small context object
+// rather than importing them, so app.js stays the only owner of them.
+function showLadders() {
+  showLaddersMenu({
+    root, el, setScreen, topBar, languageToggle, escapeHtml, t, getLang, state, showHome, loadEntryPool,
+  });
 }
 
 // నామ గుప్త నిధి itself isn't one puzzle mode - it's an umbrella over two
