@@ -1,0 +1,276 @@
+{
+  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
+  "size": 100,
+  "ladders": [
+    {
+      "id": "satya",
+      "foot": 4,
+      "top": 27,
+      "name": {
+        "te": "సత్యం",
+        "en": "Satya",
+        "kn": "ಸತ್ಯ"
+      },
+      "meaning": {
+        "te": "నిజమే పలకడం; సత్యనిష్ఠ మనల్ని పైకి ఎత్తుతుంది",
+        "en": "Speaking and living the truth; truthfulness lifts you up",
+        "kn": "ನಿಜವನ್ನೇ ಹೇಳುವುದು; ಸತ್ಯನಿಷ್ಠೆ ನಮ್ಮನ್ನು ಮೇಲಕ್ಕೆ ಎತ್ತುತ್ತದೆ"
+      }
+    },
+    {
+      "id": "dharma",
+      "foot": 9,
+      "top": 31,
+      "name": {
+        "te": "ధర్మం",
+        "en": "Dharma",
+        "kn": "ಧರ್ಮ"
+      },
+      "meaning": {
+        "te": "సరైన మార్గంలో నడవడం; ధర్మాన్ని కాపాడేవారిని ధర్మం కాపాడుతుంది",
+        "en": "Walking the right path; dharma protects those who protect it",
+        "kn": "ಸರಿಯಾದ ಮಾರ್ಗದಲ್ಲಿ ನಡೆಯುವುದು; ಧರ್ಮವನ್ನು ಕಾಪಾಡುವವರನ್ನು ಧರ್ಮ ಕಾಪಾಡುತ್ತದೆ"
+      }
+    },
+    {
+      "id": "daya",
+      "foot": 17,
+      "top": 38,
+      "name": {
+        "te": "దయ",
+        "en": "Daya",
+        "kn": "ದಯೆ"
+      },
+      "meaning": {
+        "te": "ఇతరుల బాధను అర్థం చేసుకుని కరుణ చూపడం",
+        "en": "Feeling and showing compassion for the suffering of others",
+        "kn": "ಇತರರ ನೋವನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ಕರುಣೆ ತೋರಿಸುವುದು"
+      }
+    },
+    {
+      "id": "seva",
+      "foot": 28,
+      "top": 52,
+      "name": {
+        "te": "సేవ",
+        "en": "Seva",
+        "kn": "ಸೇವೆ"
+      },
+      "meaning": {
+        "te": "ఫలాపేక్ష లేకుండా ఇతరులకు సేవ చేయడం",
+        "en": "Serving others without expecting anything in return",
+        "kn": "ಫಲಾಪೇಕ್ಷೆ ಇಲ್ಲದೆ ಇತರರ ಸೇವೆ ಮಾಡುವುದು"
+      }
+    },
+    {
+      "id": "shraddha",
+      "foot": 36,
+      "top": 57,
+      "name": {
+        "te": "శ్రద్ధ",
+        "en": "Shraddha",
+        "kn": "ಶ್ರದ್ಧೆ"
+      },
+      "meaning": {
+        "te": "దైవంపై, గురువాక్యంపై నమ్మకం",
+        "en": "Faith in the Divine and in the words of the guru",
+        "kn": "ದೇವರಲ್ಲಿ ಮತ್ತು ಗುರುವಾಕ್ಯದಲ್ಲಿ ನಂಬಿಕೆ"
+      }
+    },
+    {
+      "id": "bhakti",
+      "foot": 51,
+      "top": 72,
+      "name": {
+        "te": "భక్తి",
+        "en": "Bhakti",
+        "kn": "ಭಕ್ತಿ"
+      },
+      "meaning": {
+        "te": "భగవంతునిపై ప్రేమతో కూడిన భక్తి",
+        "en": "Loving devotion to God",
+        "kn": "ಭಗವಂತನ ಮೇಲಿನ ಪ್ರೀತಿಯ ಭಕ್ತಿ"
+      }
+    },
+    {
+      "id": "japa",
+      "foot": 62,
+      "top": 83,
+      "name": {
+        "te": "జపం",
+        "en": "Japa",
+        "kn": "ಜಪ"
+      },
+      "meaning": {
+        "te": "భగవన్నామాన్ని మళ్ళీ మళ్ళీ స్మరించడం",
+        "en": "Remembering the Lord's name again and again",
+        "kn": "ಭಗವನ್ನಾಮವನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಸ್ಮರಿಸುವುದು"
+      }
+    },
+    {
+      "id": "sharanagati",
+      "foot": 80,
+      "top": 98,
+      "name": {
+        "te": "శరణాగతి",
+        "en": "Sharanagati",
+        "kn": "ಶರಣಾಗತಿ"
+      },
+      "meaning": {
+        "te": "అహంకారం విడిచి దైవానికి సంపూర్ణంగా శరణు చెందడం",
+        "en": "Surrendering completely to the Divine, giving up ego",
+        "kn": "ಅಹಂಕಾರ ಬಿಟ್ಟು ದೇವರಿಗೆ ಸಂಪೂರ್ಣವಾಗಿ ಶರಣಾಗುವುದು"
+      }
+    }
+  ],
+  "snakes": [
+    {
+      "id": "ahamkara",
+      "head": 97,
+      "tail": 41,
+      "name": {
+        "te": "అహంకారం",
+        "en": "Ahamkara",
+        "kn": "ಅಹಂಕಾರ"
+      },
+      "meaning": {
+        "te": "నేనే గొప్ప అనే భావం",
+        "en": "The feeling that 'I am the greatest'",
+        "kn": "ನಾನೇ ಶ್ರೇಷ್ಠ ಎಂಬ ಭಾವ"
+      }
+    },
+    {
+      "id": "krodha",
+      "head": 93,
+      "tail": 68,
+      "name": {
+        "te": "క్రోధం",
+        "en": "Krodha",
+        "kn": "ಕ್ರೋಧ"
+      },
+      "meaning": {
+        "te": "కోపం; ఆలోచనను కప్పివేస్తుంది",
+        "en": "Anger, which clouds clear thinking",
+        "kn": "ಕೋಪ; ಆಲೋಚನೆಯನ್ನು ಮುಚ್ಚಿಬಿಡುತ್ತದೆ"
+      }
+    },
+    {
+      "id": "lobha",
+      "head": 87,
+      "tail": 49,
+      "name": {
+        "te": "లోభం",
+        "en": "Lobha",
+        "kn": "ಲೋಭ"
+      },
+      "meaning": {
+        "te": "ఎంత ఉన్నా చాలదనే అత్యాశ",
+        "en": "Greed that is never satisfied",
+        "kn": "ಎಷ್ಟಿದ್ದರೂ ಸಾಲದೆಂಬ ಅತಿಆಸೆ"
+      }
+    },
+    {
+      "id": "moha",
+      "head": 74,
+      "tail": 34,
+      "name": {
+        "te": "మోహం",
+        "en": "Moha",
+        "kn": "ಮೋಹ"
+      },
+      "meaning": {
+        "te": "అతి మమకారం, గుడ్డి అనుబంధం",
+        "en": "Blind attachment",
+        "kn": "ಅತಿ ಮಮಕಾರ, ಕುರುಡು ಬಂಧನ"
+      }
+    },
+    {
+      "id": "mada",
+      "head": 64,
+      "tail": 24,
+      "name": {
+        "te": "మదం",
+        "en": "Mada",
+        "kn": "ಮದ"
+      },
+      "meaning": {
+        "te": "గర్వం, అధికారం లేదా సంపద వల్ల వచ్చే మత్తు",
+        "en": "Pride, the intoxication of status or wealth",
+        "kn": "ಗರ್ವ, ಅಧಿಕಾರ ಅಥವಾ ಸಂಪತ್ತಿನ ಮದ"
+      }
+    },
+    {
+      "id": "matsarya",
+      "head": 56,
+      "tail": 15,
+      "name": {
+        "te": "మాత్సర్యం",
+        "en": "Matsarya",
+        "kn": "ಮಾತ್ಸರ್ಯ"
+      },
+      "meaning": {
+        "te": "ఇతరుల అభివృద్ధిని చూసి ఓర్వలేకపోవడం",
+        "en": "Jealousy at the success of others",
+        "kn": "ಇತರರ ಬೆಳವಣಿಗೆ ಕಂಡು ಸಹಿಸದಿರುವುದು"
+      }
+    },
+    {
+      "id": "kama",
+      "head": 47,
+      "tail": 19,
+      "name": {
+        "te": "కామం",
+        "en": "Kama",
+        "kn": "ಕಾಮ"
+      },
+      "meaning": {
+        "te": "తీరని కోరికల వెంట పరుగు",
+        "en": "Restless craving that chases one desire after another",
+        "kn": "ತೀರದ ಆಸೆಗಳ ಹಿಂದೆ ಓಡುವುದು"
+      }
+    },
+    {
+      "id": "ajnana",
+      "head": 33,
+      "tail": 11,
+      "name": {
+        "te": "అజ్ఞానం",
+        "en": "Ajnana",
+        "kn": "ಅಜ್ಞಾನ"
+      },
+      "meaning": {
+        "te": "తన నిజ స్వరూపం తెలియకపోవడం",
+        "en": "Ignorance of one's own true nature",
+        "kn": "ತನ್ನ ನಿಜ ಸ್ವರೂಪ ತಿಳಿಯದಿರುವುದು"
+      }
+    }
+  ],
+  "namaSquares": [
+    7,
+    14,
+    21,
+    30,
+    40,
+    45,
+    55,
+    60,
+    69,
+    77,
+    85,
+    91
+  ],
+  "tiers": {
+    "easy": [
+      1,
+      33
+    ],
+    "medium": [
+      34,
+      66
+    ],
+    "difficult": [
+      67,
+      100
+    ]
+  }
+}
