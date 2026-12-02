@@ -252,3 +252,31 @@ export function getLocalJapamTotals(lang = 'te', playerName) {
     average: firstOccurredAt ? Math.round(total / daysElapsedInclusive(firstOccurredAt)) : 0,
   };
 }
+
+// Paramapada Sopanam (devotional Snakes and Ladders) tally, kept only on
+// this device and per player name, same as the other local-only data.
+function laddersStatsKey(playerName) {
+  return playerScopedKey('namanidhi.laddersStats', playerName);
+}
+
+export function getLaddersStats(playerName) {
+  const stored = readJson(laddersStatsKey(playerName));
+  return {
+    played: Number(stored.played) || 0,
+    won: Number(stored.won) || 0,
+    asked: Number(stored.asked) || 0,
+    correct: Number(stored.correct) || 0,
+  };
+}
+
+export function recordLaddersGame({ won, asked, correct }, playerName) {
+  const stats = getLaddersStats(playerName);
+  stats.played += 1;
+  if (won) stats.won += 1;
+  stats.asked += asked;
+  stats.correct += correct;
+  try {
+    localStorage.setItem(laddersStatsKey(playerName), JSON.stringify(stats));
+  } catch { /* storage unavailable: the game still works without a tally */ }
+  return stats;
+}

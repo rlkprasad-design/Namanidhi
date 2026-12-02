@@ -16,3 +16,4 @@ jobs:
       - run: node scripts/validate-content.js
       - run: node scripts/validate-content.js data/en
       - run: node scripts/validate-content.js data/kn
+      - run: node scripts/validate-ladders.js
