@@ -223,11 +223,13 @@ function runGame(ctx, game) {
       <p class="lad-status" data-status aria-live="polite"></p>
       <div class="lad-board-wrap">
         <div class="lad-board" data-board style="aspect-ratio:${geometry(board).W} / ${geometry(board).H}">
+          <div class="lad-zoom" data-zoom>
           <div class="lad-cells" style="grid-template-columns:repeat(${widest(board) * 2}, 1fr);grid-template-rows:repeat(${board.rows.length}, 1fr)">${boardCellsHtml(board)}</div>
           <svg class="lad-art" viewBox="0 0 ${geometry(board).W} ${geometry(board).H}" preserveAspectRatio="none" aria-hidden="true">
             ${board.raw.ladders.map((l) => artGroup(ladderSvg(l, board), l.foot, l.top, board)).join('')}${board.raw.snakes.map((sn) => artGroup(snakeSvg(sn, board), sn.head, sn.tail, board)).join('')}
           </svg>
           <div class="lad-tokens" data-tokens></div>
+          </div>
         </div>
       </div>
       <div class="lad-controls">
@@ -262,10 +264,19 @@ function runGame(ctx, game) {
   let revealAll = false;
   const cellEls = [...screen.querySelectorAll('.lad-cell')];
   const itemEls = [...screen.querySelectorAll('.lad-item')];
+  const zoomEl = screen.querySelector('[data-zoom]');
   function applyFade() {
     const minRow = config.fade && !revealAll ? Math.min(...players.map((p) => rowOf(p.pos, board))) : -1;
     cellEls.forEach((c) => c.classList.toggle('gone', Number(c.dataset.row) < minRow));
     itemEls.forEach((g) => g.classList.toggle('gone', Number(g.dataset.lo) < minRow));
+    // The rows that remain grow to fill the board: scaled from the top
+    // centre, as far as the width of the lowest remaining row allows.
+    const { W, H } = geometry(board);
+    let scale = 1;
+    if (minRow > 0) {
+      scale = Math.min(W / (board.rows[minRow] * CELL_W), H / ((board.rows.length - minRow) * CELL_H));
+    }
+    zoomEl.style.transform = scale > 1 ? `scale(${scale.toFixed(3)})` : '';
   }
 
   function placeTokens(jumping) {
