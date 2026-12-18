@@ -1,6 +1,25 @@
 {
-  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a pyramid: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on) up to the single summit square, Paramapadam. Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
+  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a temple: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on). The first rectRows rows are the rectangular mandapam (9 wide); above it the rows narrow to the single summit square, Paramapadam. Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
   "size": 108,
+  "rows": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "rectRows": 7,
   "ladders": [
     {
       "id": "satya",
@@ -290,21 +309,5 @@
     83,
     89,
     97
-  ],
-  "rows": [
-    17,
-    13,
-    12,
-    11,
-    10,
-    9,
-    8,
-    7,
-    6,
-    5,
-    4,
-    3,
-    2,
-    1
   ]
 }

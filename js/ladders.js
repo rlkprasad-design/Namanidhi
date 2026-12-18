@@ -5,7 +5,7 @@
 // knowledge (escape a snake's bite, or earn another roll on a lotus square).
 
 import {
-  buildBoard, squareToRowCol, rollDie, moveBy, landingEffect,
+  buildBoard, squareToRowCol, rowOf, rollDie, moveBy, landingEffect,
   computerAnswersCorrectly, buildQuestion,
 } from './ladders-engine.js';
 import { getLaddersStats, recordLaddersGame } from './storage.js';
@@ -36,6 +36,10 @@ function buildBoardWithData(data) {
 
 // ---------------------------------------------------------------- menu
 
+const FADE_KEY = 'namanidhi.laddersFade';
+function getFade() { try { return localStorage.getItem(FADE_KEY) === '1'; } catch { return false; } }
+function setFade(on) { try { localStorage.setItem(FADE_KEY, on ? '1' : '0'); } catch { /* ignore */ } }
+
 export function showLaddersMenu(ctx) {
   const { el, setScreen, topBar, languageToggle, t, state, showHome } = ctx;
   const stats = getLaddersStats(state.playerName);
@@ -52,6 +56,7 @@ export function showLaddersMenu(ctx) {
         <button type="button" class="btn btn-secondary" data-start="3">${t('laddersPlayersBtn', 3)}</button>
         <button type="button" class="btn btn-secondary" data-start="4">${t('laddersPlayersBtn', 4)}</button>
         <button type="button" class="btn btn-link" data-key>${t('laddersBoardKey')}</button>
+        <label class="lad-fade-opt"><input type="checkbox" data-fade${getFade() ? ' checked' : ''}> ${t('laddersFade')}</label>
       </div>
       ${stats.played ? `<p class="stats-note">${t('laddersStats', stats.played, stats.won, stats.correct, stats.asked)}</p>` : ''}
     </div>
@@ -61,7 +66,9 @@ export function showLaddersMenu(ctx) {
   screen.querySelectorAll('[data-start]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const n = Number(btn.dataset.start);
-      startGame(ctx, n === 1 ? { humans: 1, computer: true } : { humans: n, computer: false });
+      const fade = screen.querySelector('[data-fade]').checked;
+      setFade(fade);
+      startGame(ctx, { ...(n === 1 ? { humans: 1, computer: true } : { humans: n, computer: false }), fade });
     });
   });
   screen.querySelector('[data-key]').addEventListener('click', async () => {
@@ -126,22 +133,24 @@ function tokenSwatch(player, small) {
 
 // The pyramid is drawn on a 170 by 193.2 canvas: the widest row (17 squares)
 // is 10 units per square, and every row is 13.8 units tall.
-const CELL_W = 10;
-const CELL_H = 13.8;
-const WIDEST = 17;
+const CELL_W = 20;
+const CELL_H = 17;
+
+const widest = (board) => Math.max(...board.rows);
 
 function geometry(board) {
-  return { W: WIDEST * CELL_W, H: board.rows.length * CELL_H };
+  return { W: widest(board) * CELL_W, H: board.rows.length * CELL_H };
 }
 
 function boardCellsHtml(board) {
   let html = '';
   const rows = board.rows.length;
+  const wide = widest(board);
   for (let n = 1; n <= board.size; n++) {
     const { row, width, indexFromLeft } = squareToRowCol(n, board);
-    const cls = ['lad-cell', (row + indexFromLeft) % 2 ? 'alt' : '', board.nama.has(n) ? 'nama' : '', n === board.size ? 'final' : ''].join(' ');
-    const colStart = (WIDEST - width) + 1 + indexFromLeft * 2;
-    html += `<div class="${cls}" style="grid-row:${rows - row};grid-column:${colStart} / span 2"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
+    const cls = ['lad-cell', (row + indexFromLeft) % 2 ? 'alt' : '', row >= board.rectRows ? 'up' : '', row === board.rectRows ? 'entry' : '', board.nama.has(n) ? 'nama' : '', n === board.size ? 'final' : ''].join(' ');
+    const colStart = (wide - width) + 1 + indexFromLeft * 2;
+    html += `<div class="${cls}" data-row="${row}" style="grid-row:${rows - row};grid-column:${colStart} / span 2"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
   }
   return html;
 }
@@ -150,8 +159,13 @@ const LOTUS_SVG = `<svg class="lad-lotus" viewBox="0 0 24 24" aria-hidden="true"
 
 function centerOf(n, board) {
   const { row, width, indexFromLeft } = squareToRowCol(n, board);
-  const offset = (WIDEST - width) * (CELL_W / 2);
+  const offset = (widest(board) - width) * (CELL_W / 2);
   return { x: offset + (indexFromLeft + 0.5) * CELL_W, y: (board.rows.length - 1 - row + 0.5) * CELL_H };
+}
+
+// Each ladder or snake carries the rows it touches, so it can fade with them.
+function artGroup(inner, a, b, board) {
+  return `<g class="lad-item" data-lo="${Math.min(rowOf(a, board), rowOf(b, board))}">${inner}</g>`;
 }
 
 function ladderSvg(l, board) {
@@ -160,10 +174,10 @@ function ladderSvg(l, board) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy) || 1;
-  const nx = (-dy / len) * 2.0;
-  const ny = (dx / len) * 2.0;
+  const nx = (-dy / len) * 3.0;
+  const ny = (dx / len) * 3.0;
   let out = `<line x1="${a.x + nx}" y1="${a.y + ny}" x2="${b.x + nx}" y2="${b.y + ny}" class="lad-rail"/><line x1="${a.x - nx}" y1="${a.y - ny}" x2="${b.x - nx}" y2="${b.y - ny}" class="lad-rail"/>`;
-  const rungs = Math.max(2, Math.floor(len / 5.2));
+  const rungs = Math.max(2, Math.floor(len / 8));
   for (let i = 1; i < rungs; i++) {
     const f = i / rungs;
     const cx = a.x + dx * f;
@@ -183,15 +197,15 @@ function snakeSvg(s, board) {
   const py = dx / len;
   const pts = [];
   const steps = 28;
-  const waves = Math.max(2, Math.round(len / 26));
+  const waves = Math.max(2, Math.round(len / 38));
   for (let i = 0; i <= steps; i++) {
     const f = i / steps;
-    const amp = 3.1 * Math.sin(Math.PI * f);
+    const amp = 4.5 * Math.sin(Math.PI * f);
     const off = Math.sin(f * waves * Math.PI * 2) * amp;
     pts.push(`${(a.x + dx * f + px * off).toFixed(2)},${(a.y + dy * f + py * off).toFixed(2)}`);
   }
   const d = `M${pts.join(' L')}`;
-  return `<path d="${d}" class="lad-snake-outline"/><path d="${d}" class="lad-snake-body"/><circle cx="${a.x}" cy="${a.y}" r="2.8" class="lad-snake-head"/><circle cx="${a.x - 1.1}" cy="${a.y - 0.8}" r="0.65" fill="#fff"/><circle cx="${a.x + 1.1}" cy="${a.y - 0.8}" r="0.65" fill="#fff"/>`;
+  return `<path d="${d}" class="lad-snake-outline"/><path d="${d}" class="lad-snake-body"/><circle cx="${a.x}" cy="${a.y}" r="4" class="lad-snake-head"/><circle cx="${a.x - 1.6}" cy="${a.y - 1.2}" r="0.9" fill="#fff"/><circle cx="${a.x + 1.6}" cy="${a.y - 1.2}" r="0.9" fill="#fff"/>`;
 }
 
 function runGame(ctx, game) {
@@ -208,10 +222,10 @@ function runGame(ctx, game) {
       <div class="lad-players" data-players></div>
       <p class="lad-status" data-status aria-live="polite"></p>
       <div class="lad-board-wrap">
-        <div class="lad-board" data-board>
-          <div class="lad-cells">${boardCellsHtml(board)}</div>
+        <div class="lad-board" data-board style="aspect-ratio:${geometry(board).W} / ${geometry(board).H}">
+          <div class="lad-cells" style="grid-template-columns:repeat(${widest(board) * 2}, 1fr);grid-template-rows:repeat(${board.rows.length}, 1fr)">${boardCellsHtml(board)}</div>
           <svg class="lad-art" viewBox="0 0 ${geometry(board).W} ${geometry(board).H}" preserveAspectRatio="none" aria-hidden="true">
-            ${board.raw.ladders.map((l) => ladderSvg(l, board)).join('')}${board.raw.snakes.map((sn) => snakeSvg(sn, board)).join('')}
+            ${board.raw.ladders.map((l) => artGroup(ladderSvg(l, board), l.foot, l.top, board)).join('')}${board.raw.snakes.map((sn) => artGroup(snakeSvg(sn, board), sn.head, sn.tail, board)).join('')}
           </svg>
           <div class="lad-tokens" data-tokens></div>
         </div>
@@ -243,13 +257,25 @@ function runGame(ctx, game) {
     return wrap;
   });
 
+  // "Fade" mode: rows below the rearmost token disappear; a snake bite
+  // brings every row back until the player has slid down.
+  let revealAll = false;
+  const cellEls = [...screen.querySelectorAll('.lad-cell')];
+  const itemEls = [...screen.querySelectorAll('.lad-item')];
+  function applyFade() {
+    const minRow = config.fade && !revealAll ? Math.min(...players.map((p) => rowOf(p.pos, board))) : -1;
+    cellEls.forEach((c) => c.classList.toggle('gone', Number(c.dataset.row) < minRow));
+    itemEls.forEach((g) => g.classList.toggle('gone', Number(g.dataset.lo) < minRow));
+  }
+
   function placeTokens(jumping) {
+    applyFade();
     players.forEach((p, i) => {
       const w = tokenEls[i];
       w.classList.toggle('jumping', !!jumping);
       const sameSquare = players.filter((q) => q.pos === p.pos);
       const slot = sameSquare.indexOf(p);
-      const offs = [[-1.5, -1.4], [1.5, -1.4], [-1.5, 1.4], [1.5, 1.4]];
+      const offs = [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.4], [2.6, 2.4]];
       const [ox, oy] = sameSquare.length > 1 ? offs[slot % 4] : [0, 0];
       if (p.pos === 0) {
         w.style.left = `${5 + i * 8}%`;
@@ -432,11 +458,15 @@ function runGame(ctx, game) {
         const s = board.raw.snakes.find((x) => x.id === effect.id);
         const from = player.pos;
         // A snake's bite is only escaped with a hard question and tricky options.
+        revealAll = true;
+        applyFade();
         const right = await ask(player, { difficulty: 'difficult', confusing: true, strict: true }, t('laddersAvoidBite', nameOf(s)));
         if (!alive()) return;
         if (right) {
           say(player.computer ? t('laddersComputerEscaped', player.name) : t('laddersEscaped'));
           await sleep(player.computer ? 1500 : 900);
+          revealAll = false;
+          applyFade();
         } else {
           if (player.computer) {
             say(t('laddersComputerBitten', player.name));
@@ -445,6 +475,8 @@ function runGame(ctx, game) {
           }
           say(t('laddersSnakeMsg', player.name, nameOf(s), from, effect.to));
           await jump(player, effect.to);
+          revealAll = false;
+          applyFade();
         }
       } else if (effect.type === 'nama') {
         // A lotus square can ask anything, from easy to difficult.
