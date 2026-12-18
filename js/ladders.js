@@ -5,8 +5,8 @@
 // knowledge (escape a snake's bite, or earn another roll on a lotus square).
 
 import {
-  buildBoard, squareToRowCol, difficultyForSquare, rollDie, moveBy, landingEffect,
-  computerAnswersCorrectly, buildQuestion, FINAL_SQUARE,
+  buildBoard, squareToRowCol, rollDie, moveBy, landingEffect,
+  computerAnswersCorrectly, buildQuestion,
 } from './ladders-engine.js';
 import { getLaddersStats, recordLaddersGame } from './storage.js';
 
@@ -124,33 +124,46 @@ function tokenSwatch(player, small) {
   return `<span class="lad-token-wrap ${small ? 'small' : ''}"><span class="lad-token ${player.style.shape}" style="background:${player.style.color}">${player.index + 1}</span></span>`;
 }
 
-function boardCellsHtml(board, t) {
+// The pyramid is drawn on a 170 by 193.2 canvas: the widest row (17 squares)
+// is 10 units per square, and every row is 13.8 units tall.
+const CELL_W = 10;
+const CELL_H = 13.8;
+const WIDEST = 17;
+
+function geometry(board) {
+  return { W: WIDEST * CELL_W, H: board.rows.length * CELL_H };
+}
+
+function boardCellsHtml(board) {
   let html = '';
+  const rows = board.rows.length;
   for (let n = 1; n <= board.size; n++) {
-    const { row, col } = squareToRowCol(n);
-    const cls = ['lad-cell', (row + col) % 2 ? 'alt' : '', board.nama.has(n) ? 'nama' : '', n === FINAL_SQUARE ? 'final' : ''].join(' ');
-    html += `<div class="${cls}" style="grid-row:${10 - row};grid-column:${col + 1}"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
+    const { row, width, indexFromLeft } = squareToRowCol(n, board);
+    const cls = ['lad-cell', (row + indexFromLeft) % 2 ? 'alt' : '', board.nama.has(n) ? 'nama' : '', n === board.size ? 'final' : ''].join(' ');
+    const colStart = (WIDEST - width) + 1 + indexFromLeft * 2;
+    html += `<div class="${cls}" style="grid-row:${rows - row};grid-column:${colStart} / span 2"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
   }
   return html;
 }
 
 const LOTUS_SVG = `<svg class="lad-lotus" viewBox="0 0 24 24" aria-hidden="true"><g fill="#a1457a" fill-opacity="0.85"><ellipse cx="12" cy="8" rx="3" ry="6"/><ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(-50 12 17)"/><ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(50 12 17)"/></g><ellipse cx="12" cy="18.5" rx="8" ry="2" fill="#2f7a45" fill-opacity="0.7"/></svg>`;
 
-function centerOf(n) {
-  const { row, col } = squareToRowCol(n);
-  return { x: (col + 0.5) * 10, y: (9 - row + 0.5) * 10 };
+function centerOf(n, board) {
+  const { row, width, indexFromLeft } = squareToRowCol(n, board);
+  const offset = (WIDEST - width) * (CELL_W / 2);
+  return { x: offset + (indexFromLeft + 0.5) * CELL_W, y: (board.rows.length - 1 - row + 0.5) * CELL_H };
 }
 
-function ladderSvg(l) {
-  const a = centerOf(l.foot);
-  const b = centerOf(l.top);
+function ladderSvg(l, board) {
+  const a = centerOf(l.foot, board);
+  const b = centerOf(l.top, board);
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy) || 1;
-  const nx = (-dy / len) * 1.3;
-  const ny = (dx / len) * 1.3;
+  const nx = (-dy / len) * 2.0;
+  const ny = (dx / len) * 2.0;
   let out = `<line x1="${a.x + nx}" y1="${a.y + ny}" x2="${b.x + nx}" y2="${b.y + ny}" class="lad-rail"/><line x1="${a.x - nx}" y1="${a.y - ny}" x2="${b.x - nx}" y2="${b.y - ny}" class="lad-rail"/>`;
-  const rungs = Math.max(2, Math.floor(len / 3.4));
+  const rungs = Math.max(2, Math.floor(len / 5.2));
   for (let i = 1; i < rungs; i++) {
     const f = i / rungs;
     const cx = a.x + dx * f;
@@ -160,9 +173,9 @@ function ladderSvg(l) {
   return out;
 }
 
-function snakeSvg(s) {
-  const a = centerOf(s.head);
-  const b = centerOf(s.tail);
+function snakeSvg(s, board) {
+  const a = centerOf(s.head, board);
+  const b = centerOf(s.tail, board);
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy) || 1;
@@ -170,15 +183,15 @@ function snakeSvg(s) {
   const py = dx / len;
   const pts = [];
   const steps = 28;
-  const waves = Math.max(2, Math.round(len / 17));
+  const waves = Math.max(2, Math.round(len / 26));
   for (let i = 0; i <= steps; i++) {
     const f = i / steps;
-    const amp = 1.9 * Math.sin(Math.PI * f);
+    const amp = 3.1 * Math.sin(Math.PI * f);
     const off = Math.sin(f * waves * Math.PI * 2) * amp;
     pts.push(`${(a.x + dx * f + px * off).toFixed(2)},${(a.y + dy * f + py * off).toFixed(2)}`);
   }
   const d = `M${pts.join(' L')}`;
-  return `<path d="${d}" class="lad-snake-outline"/><path d="${d}" class="lad-snake-body"/><circle cx="${a.x}" cy="${a.y}" r="2.1" class="lad-snake-head"/><circle cx="${a.x - 0.7}" cy="${a.y - 0.5}" r="0.4" fill="#fff"/><circle cx="${a.x + 0.7}" cy="${a.y - 0.5}" r="0.4" fill="#fff"/>`;
+  return `<path d="${d}" class="lad-snake-outline"/><path d="${d}" class="lad-snake-body"/><circle cx="${a.x}" cy="${a.y}" r="2.8" class="lad-snake-head"/><circle cx="${a.x - 1.1}" cy="${a.y - 0.8}" r="0.65" fill="#fff"/><circle cx="${a.x + 1.1}" cy="${a.y - 0.8}" r="0.65" fill="#fff"/>`;
 }
 
 function runGame(ctx, game) {
@@ -196,9 +209,9 @@ function runGame(ctx, game) {
       <p class="lad-status" data-status aria-live="polite"></p>
       <div class="lad-board-wrap">
         <div class="lad-board" data-board>
-          <div class="lad-cells">${boardCellsHtml(board, t)}</div>
-          <svg class="lad-art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            ${board.raw.ladders.map(ladderSvg).join('')}${board.raw.snakes.map(snakeSvg).join('')}
+          <div class="lad-cells">${boardCellsHtml(board)}</div>
+          <svg class="lad-art" viewBox="0 0 ${geometry(board).W} ${geometry(board).H}" preserveAspectRatio="none" aria-hidden="true">
+            ${board.raw.ladders.map((l) => ladderSvg(l, board)).join('')}${board.raw.snakes.map((sn) => snakeSvg(sn, board)).join('')}
           </svg>
           <div class="lad-tokens" data-tokens></div>
         </div>
@@ -236,15 +249,16 @@ function runGame(ctx, game) {
       w.classList.toggle('jumping', !!jumping);
       const sameSquare = players.filter((q) => q.pos === p.pos);
       const slot = sameSquare.indexOf(p);
-      const offs = [[-2.1, -2.1], [2.1, -2.1], [-2.1, 2.1], [2.1, 2.1]];
+      const offs = [[-1.5, -1.4], [1.5, -1.4], [-1.5, 1.4], [1.5, 1.4]];
       const [ox, oy] = sameSquare.length > 1 ? offs[slot % 4] : [0, 0];
       if (p.pos === 0) {
         w.style.left = `${5 + i * 8}%`;
         w.style.top = '106%';
       } else {
-        const c = centerOf(p.pos);
-        w.style.left = `${c.x + ox}%`;
-        w.style.top = `${c.y + oy}%`;
+        const c = centerOf(p.pos, board);
+        const { W, H } = geometry(board);
+        w.style.left = `${(c.x / W) * 100 + ox}%`;
+        w.style.top = `${(c.y / H) * 100 + oy}%`;
       }
     });
   }
@@ -323,8 +337,8 @@ function runGame(ctx, game) {
 
   // Resolves true/false. Humans see the question; the computer's answer is
   // simulated from how hard the question is.
-  async function ask(player, difficulty, introText) {
-    const q = buildQuestion(pool, difficulty, used);
+  async function ask(player, qopts, introText) {
+    const q = buildQuestion(pool, qopts.difficulty, used, Math.random, qopts);
     if (!q) return null;
     if (player.computer) return computerAnswersCorrectly(q.difficulty);
     stats.asked += 1;
@@ -388,11 +402,20 @@ function runGame(ctx, game) {
     while (alive()) {
       const player = players[current];
       renderPlayers();
-      say(t('laddersYourTurn', player.name));
+      const need = board.size - player.pos;
+      say(need <= 6 && player.pos > 0 ? t('laddersNeedExact', player.name, need) : t('laddersYourTurn', player.name));
       const roll = await rollFor(player);
       if (roll == null || !alive()) return;
+      const target = moveBy(player.pos, roll, board);
+      if (target === player.pos) {
+        // Exact finish: too big a roll is not played.
+        say(t('laddersTooFar', player.name, roll, need));
+        await sleep(player.computer ? 1500 : 1900);
+        if (!alive()) return;
+        current = (current + 1) % players.length;
+        continue;
+      }
       say(t('laddersRolled', player.name, roll));
-      const target = moveBy(player.pos, roll);
       await walk(player, target);
       if (!alive()) return;
       const effect = landingEffect(player.pos, board);
@@ -408,7 +431,8 @@ function runGame(ctx, game) {
       } else if (effect.type === 'snake') {
         const s = board.raw.snakes.find((x) => x.id === effect.id);
         const from = player.pos;
-        const right = await ask(player, difficultyForSquare(from, board), t('laddersAvoidBite', nameOf(s)));
+        // A snake's bite is only escaped with a hard question and tricky options.
+        const right = await ask(player, { difficulty: 'difficult', confusing: true, strict: true }, t('laddersAvoidBite', nameOf(s)));
         if (!alive()) return;
         if (right) {
           say(player.computer ? t('laddersComputerEscaped', player.name) : t('laddersEscaped'));
@@ -423,7 +447,8 @@ function runGame(ctx, game) {
           await jump(player, effect.to);
         }
       } else if (effect.type === 'nama') {
-        const right = await ask(player, difficultyForSquare(player.pos, board), t('laddersNamaSquare'));
+        // A lotus square can ask anything, from easy to difficult.
+        const right = await ask(player, { difficulty: null }, t('laddersNamaSquare'));
         if (!alive()) return;
         if (right) {
           extraRoll = true;

@@ -1,11 +1,11 @@
 {
-  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
-  "size": 100,
+  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a pyramid: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on) up to the single summit square, Paramapadam. Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
+  "size": 108,
   "ladders": [
     {
       "id": "satya",
-      "foot": 4,
-      "top": 27,
+      "foot": 5,
+      "top": 28,
       "name": {
         "te": "సత్యం",
         "en": "Satya",
@@ -19,8 +19,8 @@
     },
     {
       "id": "dharma",
-      "foot": 9,
-      "top": 31,
+      "foot": 12,
+      "top": 35,
       "name": {
         "te": "ధర్మం",
         "en": "Dharma",
@@ -34,8 +34,8 @@
     },
     {
       "id": "daya",
-      "foot": 17,
-      "top": 38,
+      "foot": 20,
+      "top": 41,
       "name": {
         "te": "దయ",
         "en": "Daya",
@@ -49,8 +49,8 @@
     },
     {
       "id": "seva",
-      "foot": 28,
-      "top": 52,
+      "foot": 32,
+      "top": 56,
       "name": {
         "te": "సేవ",
         "en": "Seva",
@@ -63,9 +63,24 @@
       }
     },
     {
+      "id": "kshama",
+      "foot": 44,
+      "top": 67,
+      "name": {
+        "te": "క్షమ",
+        "en": "Kshama",
+        "kn": "ಕ್ಷಮೆ"
+      },
+      "meaning": {
+        "te": "ఇతరుల తప్పులను క్షమించడం",
+        "en": "Forgiving the faults of others",
+        "kn": "ಇತರರ ತಪ್ಪುಗಳನ್ನು ಕ್ಷಮಿಸುವುದು"
+      }
+    },
+    {
       "id": "shraddha",
-      "foot": 36,
-      "top": 57,
+      "foot": 58,
+      "top": 79,
       "name": {
         "te": "శ్రద్ధ",
         "en": "Shraddha",
@@ -79,8 +94,8 @@
     },
     {
       "id": "bhakti",
-      "foot": 51,
-      "top": 72,
+      "foot": 66,
+      "top": 86,
       "name": {
         "te": "భక్తి",
         "en": "Bhakti",
@@ -94,8 +109,8 @@
     },
     {
       "id": "japa",
-      "foot": 62,
-      "top": 83,
+      "foot": 76,
+      "top": 95,
       "name": {
         "te": "జపం",
         "en": "Japa",
@@ -109,8 +124,8 @@
     },
     {
       "id": "sharanagati",
-      "foot": 80,
-      "top": 98,
+      "foot": 90,
+      "top": 104,
       "name": {
         "te": "శరణాగతి",
         "en": "Sharanagati",
@@ -126,8 +141,8 @@
   "snakes": [
     {
       "id": "ahamkara",
-      "head": 97,
-      "tail": 41,
+      "head": 106,
+      "tail": 61,
       "name": {
         "te": "అహంకారం",
         "en": "Ahamkara",
@@ -141,8 +156,8 @@
     },
     {
       "id": "krodha",
-      "head": 93,
-      "tail": 68,
+      "head": 99,
+      "tail": 72,
       "name": {
         "te": "క్రోధం",
         "en": "Krodha",
@@ -156,8 +171,8 @@
     },
     {
       "id": "lobha",
-      "head": 87,
-      "tail": 49,
+      "head": 92,
+      "tail": 53,
       "name": {
         "te": "లోభం",
         "en": "Lobha",
@@ -171,8 +186,8 @@
     },
     {
       "id": "moha",
-      "head": 74,
-      "tail": 34,
+      "head": 84,
+      "tail": 47,
       "name": {
         "te": "మోహం",
         "en": "Moha",
@@ -186,8 +201,8 @@
     },
     {
       "id": "mada",
-      "head": 64,
-      "tail": 24,
+      "head": 78,
+      "tail": 38,
       "name": {
         "te": "మదం",
         "en": "Mada",
@@ -201,8 +216,8 @@
     },
     {
       "id": "matsarya",
-      "head": 56,
-      "tail": 15,
+      "head": 69,
+      "tail": 25,
       "name": {
         "te": "మాత్సర్యం",
         "en": "Matsarya",
@@ -216,8 +231,8 @@
     },
     {
       "id": "kama",
-      "head": 47,
-      "tail": 19,
+      "head": 62,
+      "tail": 15,
       "name": {
         "te": "కామం",
         "en": "Kama",
@@ -231,8 +246,8 @@
     },
     {
       "id": "ajnana",
-      "head": 33,
-      "tail": 11,
+      "head": 49,
+      "tail": 8,
       "name": {
         "te": "అజ్ఞానం",
         "en": "Ajnana",
@@ -243,34 +258,53 @@
         "en": "Ignorance of one's own true nature",
         "kn": "ತನ್ನ ನಿಜ ಸ್ವರೂಪ ತಿಳಿಯದಿರುವುದು"
       }
+    },
+    {
+      "id": "asatya",
+      "head": 96,
+      "tail": 74,
+      "name": {
+        "te": "అసత్యం",
+        "en": "Asatya",
+        "kn": "ಅಸತ್ಯ"
+      },
+      "meaning": {
+        "te": "అబద్ధం చెప్పడం",
+        "en": "Telling lies",
+        "kn": "ಸುಳ್ಳು ಹೇಳುವುದು"
+      }
     }
   ],
   "namaSquares": [
     7,
-    14,
-    21,
+    16,
+    23,
     30,
-    40,
+    37,
     45,
-    55,
+    51,
     60,
-    69,
+    65,
+    71,
     77,
-    85,
-    91
+    83,
+    89,
+    97
   ],
-  "tiers": {
-    "easy": [
-      1,
-      33
-    ],
-    "medium": [
-      34,
-      66
-    ],
-    "difficult": [
-      67,
-      100
-    ]
-  }
+  "rows": [
+    17,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+  ]
 }

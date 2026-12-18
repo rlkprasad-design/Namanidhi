@@ -7,6 +7,8 @@ const LANGS = ['te', 'en', 'kn'];
 const errors = [];
 const err = (m) => errors.push(m);
 const size = board.size;
+if (!Array.isArray(board.rows) || board.rows.reduce((a, b) => a + b, 0) !== size) { console.log('✗ rows must add up to size\nFAILED'); process.exit(1); }
+if (board.rows[board.rows.length - 1] !== 1) { console.log('✗ the top row must be the single summit square\nFAILED'); process.exit(1); }
 const used = new Map(); // square -> role
 const claim = (sq, role) => {
   if (!Number.isInteger(sq) || sq < 2 || sq >= size) { err(`${role}: square ${sq} must be a whole number from 2 to ${size - 1}`); return; }
