@@ -329,9 +329,9 @@ const STRINGS = {
     kn: 'ಪಾಸೆ ಹಾಕಿ, ಸದ್ಗುಣಗಳಿಂದ ಮೇಲೇರಿ, ದುರ್ಗುಣಗಳ ಹಾವುಗಳಿಂದ ಪಾರಾಗಿ',
   },
   laddersHowTo: {
-    te: 'పాచిక వేసి ముందుకు సాగండి. నిచ్చెన అడుగున ఆగితే సద్గుణం మిమ్మల్ని పైకి ఎత్తుతుంది. పాము తలపై ఆగితే, ఒక ప్రశ్నకు సరైన జవాబు చెప్పి కాటు నుండి తప్పించుకోవచ్చు. తామర గుర్తు ఉన్న గడిలో ఆగితే, ప్రశ్నకు సరైన జవాబు చెప్పి మళ్ళీ పాచిక వేయవచ్చు. 100 చేరిన మొదటివారు గెలుస్తారు.',
-    en: "Roll the dice and move ahead. Stop at the foot of a ladder and the virtue lifts you up. Stop on a snake's head and you can escape the bite by answering a question correctly. Stop on a square with a lotus and a correct answer earns another roll. The first to reach 100 wins.",
-    kn: 'ಪಾಸೆ ಹಾಕಿ ಮುಂದೆ ಸಾಗಿ. ಏಣಿಯ ಬುಡದಲ್ಲಿ ನಿಂತರೆ ಸದ್ಗುಣ ನಿಮ್ಮನ್ನು ಮೇಲಕ್ಕೆ ಎತ್ತುತ್ತದೆ. ಹಾವಿನ ತಲೆಯ ಮೇಲೆ ನಿಂತರೆ, ಒಂದು ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ ಕಡಿತದಿಂದ ಪಾರಾಗಬಹುದು. ತಾವರೆ ಗುರುತಿನ ಮನೆಯಲ್ಲಿ ನಿಂತರೆ, ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ ಮತ್ತೆ ಪಾಸೆ ಹಾಕಬಹುದು. 100 ತಲುಪಿದ ಮೊದಲಿಗರು ಗೆಲ್ಲುತ್ತಾರೆ.',
+    te: 'పాచిక వేసి ముందుకు సాగండి. నిచ్చెన అడుగున ఆగితే సద్గుణం మిమ్మల్ని పైకి ఎత్తుతుంది. పాము తలపై ఆగితే, ఒక ప్రశ్నకు సరైన జవాబు చెప్పి కాటు నుండి తప్పించుకోవచ్చు. తామర గుర్తు ఉన్న గడిలో ఆగితే, ప్రశ్నకు సరైన జవాబు చెప్పి మళ్ళీ పాచిక వేయవచ్చు. సరిగ్గా 108 చేరిన మొదటివారు గెలుస్తారు; పాచిక ఎక్కువ వస్తే మీరు ఉన్నచోటే ఉంటారు.',
+    en: "Roll the dice and move ahead. Stop at the foot of a ladder and the virtue lifts you up. Stop on a snake's head and you can escape the bite by answering a question correctly. Stop on a square with a lotus and a correct answer earns another roll. The first to land exactly on 108 wins; if the roll is too big, you stay where you are.",
+    kn: 'ಪಾಸೆ ಹಾಕಿ ಮುಂದೆ ಸಾಗಿ. ಏಣಿಯ ಬುಡದಲ್ಲಿ ನಿಂತರೆ ಸದ್ಗುಣ ನಿಮ್ಮನ್ನು ಮೇಲಕ್ಕೆ ಎತ್ತುತ್ತದೆ. ಹಾವಿನ ತಲೆಯ ಮೇಲೆ ನಿಂತರೆ, ಒಂದು ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ ಕಡಿತದಿಂದ ಪಾರಾಗಬಹುದು. ತಾವರೆ ಗುರುತಿನ ಮನೆಯಲ್ಲಿ ನಿಂತರೆ, ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ ಮತ್ತೆ ಪಾಸೆ ಹಾಕಬಹುದು. ಸರಿಯಾಗಿ 108 ತಲುಪಿದ ಮೊದಲಿಗರು ಗೆಲ್ಲುತ್ತಾರೆ; ಪಾಸೆ ಹೆಚ್ಚು ಬಂದರೆ ನೀವು ಇದ್ದಲ್ಲೇ ಇರುತ್ತೀರಿ.',
   },
   laddersVsComputer: { te: 'కంప్యూటర్‌తో ఆడండి', en: 'Play against the computer', kn: 'ಕಂಪ್ಯೂಟರ್ ಜೊತೆ ಆಡಿ' },
   laddersPlayersBtn: {
@@ -377,6 +377,16 @@ const STRINGS = {
   laddersComputerBitten: { te: (name) => `${name} జవాబు తప్పు, పాము కాటు వేసింది`, en: (name) => `${name} answered wrongly and the snake bit`, kn: (name) => `${name} ಉತ್ತರ ತಪ್ಪು, ಹಾವು ಕಚ್ಚಿತು` },
   laddersComputerNamaRight: { te: (name) => `${name} సరైన జవాబు చెప్పింది, మళ్ళీ పాచిక వేస్తుంది`, en: (name) => `${name} answered correctly and rolls again`, kn: (name) => `${name} ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿತು, ಮತ್ತೆ ಪಾಸೆ ಹಾಕುತ್ತದೆ` },
   laddersComputerNamaWrong: { te: (name) => `${name} జవాబు తప్పు`, en: (name) => `${name} did not get it this time`, kn: (name) => `${name} ಉತ್ತರ ತಪ್ಪು` },
+  laddersNeedExact: {
+    te: (name, need) => `${name} వంతు. పరమపదం చేరడానికి సరిగ్గా ${need} రావాలి`,
+    en: (name, need) => `${name}'s turn. You need exactly ${need} to reach the summit`,
+    kn: (name, need) => `${name} ಅವರ ಸರದಿ. ಪರಮಪದ ತಲುಪಲು ಸರಿಯಾಗಿ ${need} ಬರಬೇಕು`,
+  },
+  laddersTooFar: {
+    te: (name, roll, need) => `${name}: ${roll} వచ్చింది, కానీ సరిగ్గా ${need} కావాలి. ఉన్నచోటే ఉంటారు`,
+    en: (name, roll, need) => `${name} rolled ${roll}, but exactly ${need} is needed. Staying put`,
+    kn: (name, roll, need) => `${name}: ${roll} ಬಂತು, ಆದರೆ ಸರಿಯಾಗಿ ${need} ಬೇಕು. ಇದ್ದಲ್ಲೇ ಇರುತ್ತಾರೆ`,
+  },
   laddersRollAgain: { te: 'మళ్ళీ పాచిక వేయండి!', en: 'Roll again!', kn: 'ಮತ್ತೆ ಪಾಸೆ ಹಾಕಿ!' },
   laddersContinue: { te: 'కొనసాగించండి', en: 'Continue', kn: 'ಮುಂದುವರಿಸಿ' },
   laddersLeave: { te: 'ఆట వదిలి వెళ్ళు', en: 'Leave the game', kn: 'ಆಟ ಬಿಟ್ಟು ಹೊರಡಿ' },
