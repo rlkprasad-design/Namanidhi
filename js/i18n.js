@@ -377,6 +377,11 @@ const STRINGS = {
   laddersComputerBitten: { te: (name) => `${name} జవాబు తప్పు, పాము కాటు వేసింది`, en: (name) => `${name} answered wrongly and the snake bit`, kn: (name) => `${name} ಉತ್ತರ ತಪ್ಪು, ಹಾವು ಕಚ್ಚಿತು` },
   laddersComputerNamaRight: { te: (name) => `${name} సరైన జవాబు చెప్పింది, మళ్ళీ పాచిక వేస్తుంది`, en: (name) => `${name} answered correctly and rolls again`, kn: (name) => `${name} ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿತು, ಮತ್ತೆ ಪಾಸೆ ಹಾಕುತ್ತದೆ` },
   laddersComputerNamaWrong: { te: (name) => `${name} జవాబు తప్పు`, en: (name) => `${name} did not get it this time`, kn: (name) => `${name} ಉತ್ತರ ತಪ್ಪು` },
+  laddersFade: {
+    te: 'ఎక్కేసిన వరుసలు మాయమవ్వాలి',
+    en: 'Fade the rows already climbed',
+    kn: 'ಹತ್ತಿದ ಸಾಲುಗಳು ಮಾಯವಾಗಲಿ',
+  },
   laddersNeedExact: {
     te: (name, need) => `${name} వంతు. పరమపదం చేరడానికి సరిగ్గా ${need} రావాలి`,
     en: (name, need) => `${name}'s turn. You need exactly ${need} to reach the summit`,
