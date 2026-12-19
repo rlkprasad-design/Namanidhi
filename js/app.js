@@ -2250,7 +2250,12 @@ async function showScoreboard() {
     if (japamTotal != null) screen.querySelector('[data-japam-network-total]').textContent = t('japamNetworkTotal', japamTotal);
     const japamRowsWithAverage = (japamRows || []).map((row) => ({
       ...row,
-      daily_average: row.first_logged_at ? Math.round(row.total_count / daysElapsedInclusive(row.first_logged_at)) : 0,
+      // Average over the days they actually did japam (active_days, from
+      // supabase/add-japam-active-days.sql). Until that view update has
+      // been run, fall back to the older all-days average.
+      daily_average: row.active_days > 0
+        ? Math.round(row.total_count / row.active_days)
+        : (row.first_logged_at ? Math.round(row.total_count / daysElapsedInclusive(row.first_logged_at)) : 0),
     }));
     japamBoardEl.replaceWith(renderLeaderboardTable(
       japamRowsWithAverage,
