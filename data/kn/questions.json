@@ -1,30 +1,6 @@
 {
   "entries": [
     {
-      "word": "ರಾಮ",
-      "meaning": "ಅಯೋಧ್ಯೆಯ ರಾಜಕುಮಾರ, ವಿಷ್ಣುವಿನ ಅವತಾರ",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "ಸೀತಾ",
-      "meaning": "ರಾಮನ ಪತ್ನಿ, ಜಾನಕಿ ಎಂದೂ ಕರೆಯುತ್ತಾರೆ",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "ಲಕ್ಷ್ಮಣ",
-      "meaning": "ರಾಮನ ಭಕ್ತ ತಮ್ಮ",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "ಹನುಮಂತ",
-      "meaning": "ರಾಮನ ಮಹಾ ಭಕ್ತ, ವಾಯುಪುತ್ರ",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "ಕೃಷ್ಣ",
       "meaning": "ವಿಷ್ಣುವಿನ ಅವತಾರ, ಯಶೋದೆಯ ಮುದ್ದಿನ ಮಗ",
       "difficulty": "easy",
@@ -85,12 +61,6 @@
       "source": "ramayana"
     },
     {
-      "word": "ಭರತ",
-      "meaning": "ರಾಮನ ಸಹೋದರ, ಅವನ ಬದಲಿಗೆ ಅಯೋಧ್ಯೆಯನ್ನಾಳಿದವನು",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "ಶತ್ರುಘ್ನ",
       "meaning": "ಅಯೋಧ್ಯೆಯ ನಾಲ್ಕು ಸಹೋದರರಲ್ಲಿ ಕಿರಿಯವನು",
       "difficulty": "easy",
@@ -128,7 +98,7 @@
     },
     {
       "word": "ದ್ವಾರಕಾ",
-      "meaning": "ಸಮುದ್ರ ತೀರದ ಕೃಷ್ಣನ ರಾಜ್ಯ",
+      "meaning": "ಸಮುದ್ರ ತೀರದ ಕೃಷ್ಣನ ರಾಜಧಾನಿ, ಒಂದು ಜ್ಯೋತಿರ್ಲಿಂಗದ ಸಮೀಪ",
       "difficulty": "easy",
       "source": "kshetram"
     },
@@ -242,7 +212,7 @@
     },
     {
       "word": "ಕುಂತಿ",
-      "meaning": "ಪಾಂಡವರ ತಾಯಿ",
+      "meaning": "ಮೊದಲ ಮೂವರು ಪಾಂಡವರ ಹೆತ್ತ ತಾಯಿ",
       "difficulty": "easy",
       "source": "mahabharata"
     },
@@ -392,7 +362,7 @@
     },
     {
       "word": "ನರಸಿಂಹ",
-      "meaning": "ವಿಷ್ಣುವಿನ ನರಸಿಂಹ (ಮನುಷ್ಯ-ಸಿಂಹ) ಅವತಾರ",
+      "meaning": "ವಿಷ್ಣುವಿನ ನಾಲ್ಕನೇ ಅವತಾರ",
       "difficulty": "medium",
       "source": "purana"
     },
@@ -619,12 +589,6 @@
       "source": "karthikeya"
     },
     {
-      "word": "ಕುಮಾರಸ್ವಾಮಿ",
-      "meaning": "ಶಿವ ಪಾರ್ವತಿಯರ ಮಗ",
-      "difficulty": "medium",
-      "source": "karthikeya"
-    },
-    {
       "word": "ವಳ್ಳಿ",
       "meaning": "ಕಾರ್ತಿಕೇಯನ ಪತ್ನಿ, ಬೇಡರ ಹೆಣ್ಣುಮಗಳು",
       "difficulty": "medium",
@@ -819,7 +783,7 @@
     {
       "word": "ತ್ರಿಲೋಕೇಶ",
       "meaning": "ಮೂರು ಲೋಕಗಳ ಒಡೆಯ",
-      "difficulty": "difficult",
+      "difficulty": "medium",
       "source": "purana"
     },
     {

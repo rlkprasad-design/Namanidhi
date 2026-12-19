@@ -557,8 +557,12 @@ function showHome() {
         </div>
         <p class="stats-note">${t('homeStatsAllLanguagesNote')}</p>
       </div>` : ''}
-      <button type="button" class="mode-btn new" data-mode="todays-puzzle" style="margin-bottom:20px;">
+      <button type="button" class="mode-btn new glow" data-mode="ladders" style="margin-bottom:20px;">
         <span class="new-tag">${t('newBadge')}</span>
+        <div class="display">${t('laddersTitle')}</div>
+        <div class="sub">${t('laddersSub')}</div>
+      </button>
+      <button type="button" class="mode-btn" data-mode="todays-puzzle" style="margin-bottom:20px;">
         <div class="display">${t('todaysPuzzleTitle')}</div>
         <div class="sub">${t('todaysPuzzleSub')}</div>
       </button>
@@ -571,10 +575,6 @@ function showHome() {
         <button type="button" class="mode-btn" data-mode="likhita-japam">
           <div class="display">${t('likhitaJapamTitle')}</div>
           <div class="sub">${t('likhitaJapamSub')}</div>
-        </button>
-        <button type="button" class="mode-btn" data-mode="ladders">
-          <div class="display">${t('laddersTitle')}</div>
-          <div class="sub">${t('laddersSub')}</div>
         </button>
       </div>
       <div class="btn-row" style="margin-top:28px;">
