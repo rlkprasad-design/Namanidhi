@@ -1,25 +1,107 @@
 {
-  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a temple: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on). The first rectRows rows are the rectangular mandapam (9 wide); above it the rows narrow to the single summit square, Paramapadam. Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
+  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a three-chamber tower: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on). chamberRows gives the row index where the second and third chambers begin (rectangle 11x4, square 7x7, then a triangle narrowing to the single summit square, Paramapadam). chakras colour the squares in seven bands whose sizes follow the petal counts. Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
   "size": 108,
   "rows": [
-    9,
-    9,
-    9,
-    9,
-    9,
-    9,
-    9,
-    9,
-    8,
+    11,
+    11,
+    11,
+    11,
     7,
-    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
     5,
     4,
     3,
     2,
     1
   ],
-  "rectRows": 7,
+  "chamberRows": [
+    4,
+    11
+  ],
+  "chakras": [
+    {
+      "id": "muladhara",
+      "from": 1,
+      "to": 9,
+      "color": "#e0443a",
+      "name": {
+        "te": "మూలాధారం",
+        "en": "Muladhara",
+        "kn": "ಮೂಲಾಧಾರ"
+      }
+    },
+    {
+      "id": "svadhisthana",
+      "from": 10,
+      "to": 21,
+      "color": "#f08a2c",
+      "name": {
+        "te": "స్వాధిష్ఠానం",
+        "en": "Svadhisthana",
+        "kn": "ಸ್ವಾಧಿಷ್ಠಾನ"
+      }
+    },
+    {
+      "id": "manipura",
+      "from": 22,
+      "to": 43,
+      "color": "#f2cf3a",
+      "name": {
+        "te": "మణిపూరకం",
+        "en": "Manipura",
+        "kn": "ಮಣಿಪೂರ"
+      }
+    },
+    {
+      "id": "anahata",
+      "from": 44,
+      "to": 68,
+      "color": "#4fb36a",
+      "name": {
+        "te": "అనాహతం",
+        "en": "Anahata",
+        "kn": "ಅನಾಹತ"
+      }
+    },
+    {
+      "id": "vishuddha",
+      "from": 69,
+      "to": 103,
+      "color": "#4aa3e0",
+      "name": {
+        "te": "విశుద్ధి",
+        "en": "Vishuddha",
+        "kn": "ವಿಶುದ್ಧ"
+      }
+    },
+    {
+      "id": "ajna",
+      "from": 104,
+      "to": 107,
+      "color": "#6b6de0",
+      "name": {
+        "te": "ఆజ్ఞ",
+        "en": "Ajna",
+        "kn": "ಆಜ್ಞಾ"
+      }
+    },
+    {
+      "id": "sahasrara",
+      "from": 108,
+      "to": 108,
+      "color": "#c78bf0",
+      "name": {
+        "te": "సహస్రారం",
+        "en": "Sahasrara",
+        "kn": "ಸಹಸ್ರಾರ"
+      }
+    }
+  ],
   "ladders": [
     {
       "id": "satya",

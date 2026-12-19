@@ -382,6 +382,11 @@ const STRINGS = {
     en: 'Fade the rows already climbed',
     kn: 'ಹತ್ತಿದ ಸಾಲುಗಳು ಮಾಯವಾಗಲಿ',
   },
+  laddersChakra: {
+    te: (name, chakra) => `${name} ${chakra} చక్రంలోకి ప్రవేశించారు`,
+    en: (name, chakra) => `${name} enters the ${chakra} chakra`,
+    kn: (name, chakra) => `${name} ${chakra} ಚಕ್ರವನ್ನು ಪ್ರವೇಶಿಸಿದರು`,
+  },
   laddersNeedExact: {
     te: (name, need) => `${name} వంతు. పరమపదం చేరడానికి సరిగ్గా ${need} రావాలి`,
     en: (name, need) => `${name}'s turn. You need exactly ${need} to reach the summit`,

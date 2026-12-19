@@ -889,14 +889,13 @@ h1, h2, h3, .display {
 .lad-pname { font-weight: 700; }
 .lad-ppos { opacity: 0.8; }
 .lad-status { text-align: center; min-height: 3em; margin: 4px 0 10px; color: var(--gold-light); font-size: 1.05rem; }
-.lad-board-wrap { width: min(100%, 480px, 44vh); margin: 0 auto 34px; }
+.lad-board-wrap { width: min(100%, 520px, 48vh); margin: 0 auto 34px; }
 .lad-board { position: relative; width: 100%; container-type: inline-size; }
 .lad-zoom { pointer-events: none; position: absolute; inset: 0; transform-origin: 50% 0; transition: transform 0.9s ease; }
 .lad-cells { position: absolute; inset: 0; display: grid; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
 .lad-cell { position: relative; background: #fbf3e1; color: var(--maroon); border: 0.5px solid rgba(122, 31, 43, 0.14); box-sizing: border-box; }
 .lad-cell.alt { background: #f1e3c1; }
-.lad-cell.up { background: #f6ead0; }
-.lad-cell.up.alt { background: #e9d9b3; }
+.lad-cell::before { content: ''; position: absolute; inset: 0; background: var(--chakra, transparent); opacity: 0.34; pointer-events: none; }
 .lad-cell.entry { box-shadow: inset 0 -3px 0 var(--gold); }
 .lad-cell, .lad-item { transition: opacity 0.9s ease; }
 .lad-cell.gone, .lad-item.gone { opacity: 0; }
@@ -904,20 +903,20 @@ h1, h2, h3, .display {
 .lad-fade-opt input { width: 20px; height: 20px; accent-color: var(--gold); }
 .lad-cell.nama { background: #f6dba0; }
 .lad-cell.final { background: #f0d28b; box-shadow: inset 0 0 0 2px var(--gold); }
-.lad-cell.final .lad-num { font-size: 4.6cqw; }
-.lad-num { position: absolute; top: 1px; left: 2px; font-size: 3.5cqw; font-weight: 700; opacity: 0.7; line-height: 1; font-family: system-ui, sans-serif; }
+.lad-cell.final .lad-num { font-size: 4.2cqw; }
+.lad-num { position: absolute; top: 1px; left: 2px; font-size: 3cqw; font-weight: 700; opacity: 0.75; z-index: 1; line-height: 1; font-family: system-ui, sans-serif; }
 .lad-lotus { position: absolute; right: 8%; bottom: 8%; width: 46%; height: 46%; }
 .lad-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.lad-rail { stroke: #7a4a10; stroke-width: 1.6; stroke-linecap: round; }
-.lad-rung { stroke: #a8741f; stroke-width: 1.2; stroke-linecap: round; }
-.lad-snake-outline { fill: none; stroke: #0f3320; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.lad-snake-body { fill: none; stroke: #4aa56b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lad-rail { stroke: #7a4a10; stroke-width: 1.9; stroke-linecap: round; }
+.lad-rung { stroke: #a8741f; stroke-width: 1.4; stroke-linecap: round; }
+.lad-snake-outline { fill: none; stroke: #0f3320; stroke-width: 4.8; stroke-linecap: round; stroke-linejoin: round; }
+.lad-snake-body { fill: none; stroke: #4aa56b; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
 .lad-snake-head { fill: #0f3320; }
 .lad-tokens { position: absolute; inset: 0; }
-.lad-token-wrap { position: absolute; width: 7%; aspect-ratio: 1; transform: translate(-50%, -50%); transition: left 0.17s ease, top 0.17s ease; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); display: inline-block; }
+.lad-token-wrap { position: absolute; width: 5.8%; aspect-ratio: 1; transform: translate(-50%, -50%); transition: left 0.17s ease, top 0.17s ease; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)); display: inline-block; }
 .lad-token-wrap.jumping { transition: left 0.7s ease-in-out, top 0.7s ease-in-out; }
 .lad-token-wrap.small { position: static; width: 26px; transform: none; transition: none; flex: none; }
-.lad-token { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 800; font-size: 4cqw; font-family: system-ui, sans-serif; }
+.lad-token { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 800; font-size: 3.3cqw; font-family: system-ui, sans-serif; }
 .lad-token-wrap.small .lad-token { font-size: 13px; }
 .lad-token.circle { border-radius: 50%; }
 .lad-token.square { border-radius: 18%; }

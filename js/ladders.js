@@ -5,7 +5,7 @@
 // knowledge (escape a snake's bite, or earn another roll on a lotus square).
 
 import {
-  buildBoard, squareToRowCol, rowOf, rollDie, moveBy, landingEffect,
+  buildBoard, squareToRowCol, rowOf, chakraOf, rollDie, moveBy, landingEffect,
   computerAnswersCorrectly, buildQuestion,
 } from './ladders-engine.js';
 import { getLaddersStats, recordLaddersGame } from './storage.js';
@@ -148,9 +148,10 @@ function boardCellsHtml(board) {
   const wide = widest(board);
   for (let n = 1; n <= board.size; n++) {
     const { row, width, indexFromLeft } = squareToRowCol(n, board);
-    const cls = ['lad-cell', (row + indexFromLeft) % 2 ? 'alt' : '', row >= board.rectRows ? 'up' : '', row === board.rectRows ? 'entry' : '', board.nama.has(n) ? 'nama' : '', n === board.size ? 'final' : ''].join(' ');
+    const cls = ['lad-cell', (row + indexFromLeft) % 2 ? 'alt' : '', board.chamberRows.includes(row) ? 'entry' : '', board.nama.has(n) ? 'nama' : '', n === board.size ? 'final' : ''].join(' ');
+    const chakra = board.chakras[chakraOf(n, board)];
     const colStart = (wide - width) + 1 + indexFromLeft * 2;
-    html += `<div class="${cls}" data-row="${row}" style="grid-row:${rows - row};grid-column:${colStart} / span 2"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
+    html += `<div class="${cls}" data-row="${row}" style="grid-row:${rows - row};grid-column:${colStart} / span 2;--chakra:${chakra ? chakra.color : 'transparent'}"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
   }
   return html;
 }
@@ -262,6 +263,7 @@ function runGame(ctx, game) {
   // "Fade" mode: rows below the rearmost token disappear; a snake bite
   // brings every row back until the player has slid down.
   let revealAll = false;
+  const bandReached = players.map(() => -1);
   const cellEls = [...screen.querySelectorAll('.lad-cell')];
   const itemEls = [...screen.querySelectorAll('.lad-item')];
   const zoomEl = screen.querySelector('[data-zoom]');
@@ -274,7 +276,7 @@ function runGame(ctx, game) {
     const { W, H } = geometry(board);
     let scale = 1;
     if (minRow > 0) {
-      scale = Math.min(W / (board.rows[minRow] * CELL_W), H / ((board.rows.length - minRow) * CELL_H));
+      scale = Math.min(W / (Math.max(...board.rows.slice(minRow)) * CELL_W), H / ((board.rows.length - minRow) * CELL_H));
     }
     zoomEl.style.transform = scale > 1 ? `scale(${scale.toFixed(3)})` : '';
   }
@@ -286,7 +288,7 @@ function runGame(ctx, game) {
       w.classList.toggle('jumping', !!jumping);
       const sameSquare = players.filter((q) => q.pos === p.pos);
       const slot = sameSquare.indexOf(p);
-      const offs = [[-2.6, -2.4], [2.6, -2.4], [-2.6, 2.4], [2.6, 2.4]];
+      const offs = [[-2.2, -2.0], [2.2, -2.0], [-2.2, 2.0], [2.2, 2.0]];
       const [ox, oy] = sameSquare.length > 1 ? offs[slot % 4] : [0, 0];
       if (p.pos === 0) {
         w.style.left = `${5 + i * 8}%`;
@@ -455,6 +457,15 @@ function runGame(ctx, game) {
       say(t('laddersRolled', player.name, roll));
       await walk(player, target);
       if (!alive()) return;
+      const band = chakraOf(player.pos, board);
+      if (band > bandReached[player.index]) {
+        bandReached[player.index] = band;
+        if (band > 0) {
+          say(t('laddersChakra', player.name, board.chakras[band].name[lang]));
+          await sleep(player.computer ? 1300 : 1600);
+          if (!alive()) return;
+        }
+      }
       const effect = landingEffect(player.pos, board);
       let extraRoll = false;
 
