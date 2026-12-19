@@ -20,7 +20,8 @@ export function buildBoard(data) {
   return {
     size: data.size,
     rows: data.rows,
-    rectRows: data.rectRows ?? 0,
+    chamberRows: data.chamberRows || [],
+    chakras: data.chakras || [],
     ladders: data.ladders,
     snakes: data.snakes,
     jumps,
@@ -47,6 +48,11 @@ export function squareToRowCol(n, board) {
 // Row of a square (0 is the base row); -1 for the start, off the board.
 export function rowOf(n, board) {
   return n < 1 ? -1 : squareToRowCol(n, board).row;
+}
+
+// The chakra band a square belongs to (index into board.chakras), or -1.
+export function chakraOf(n, board) {
+  return board.chakras.findIndex((c) => n >= c.from && n <= c.to);
 }
 
 export function rollDie(rng = Math.random) {
