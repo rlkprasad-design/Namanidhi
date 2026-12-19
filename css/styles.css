@@ -949,3 +949,14 @@ h1, h2, h3, .display {
   .lad-token-wrap, .lad-token-wrap.jumping { transition: none; }
   .lad-cell, .lad-item, .lad-zoom { transition: none; }
 }
+
+/* Chakra lotus blooms */
+.lad-bloom { position: absolute; left: 50%; top: 40%; width: min(62%, 220px); transform: translate(-50%, -50%); z-index: 6; pointer-events: none; text-align: center; animation: ladBloomFade 2.3s ease-in-out both; filter: drop-shadow(0 0 14px rgba(255, 240, 200, 0.75)); }
+.lad-bloom-name { font-weight: 800; font-size: 1.15rem; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7), 0 0 2px #fff; margin-top: 4px; }
+.lad-lotus-bloom { width: 100%; height: auto; display: block; overflow: visible; }
+.lad-lotus-bloom .pt { transform-box: fill-box; transform-origin: 50% 100%; animation: ladPetal 0.9s cubic-bezier(.2, .8, .3, 1) both; }
+.lad-sahasrara { width: min(70vw, 240px); margin: 0 auto 6px; filter: drop-shadow(0 0 16px rgba(217, 169, 58, 0.8)); }
+.lad-sahasrara-note { color: var(--gold); font-weight: 700; margin: 0 0 6px; }
+@keyframes ladPetal { from { transform: scale(0.05); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ladBloomFade { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lad-bloom { animation: none; } .lad-lotus-bloom .pt { animation: none; } }
