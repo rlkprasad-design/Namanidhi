@@ -387,6 +387,11 @@ const STRINGS = {
     en: (name, chakra) => `${name} enters the ${chakra} chakra`,
     kn: (name, chakra) => `${name} ${chakra} ಚಕ್ರವನ್ನು ಪ್ರವೇಶಿಸಿದರು`,
   },
+  laddersSahasrara: {
+    te: 'సహస్రదళ పద్మం వికసించింది',
+    en: 'The thousand-petalled lotus has blossomed',
+    kn: 'ಸಹಸ್ರದಳ ಕಮಲ ಅರಳಿತು',
+  },
   laddersNeedExact: {
     te: (name, need) => `${name} వంతు. పరమపదం చేరడానికి సరిగ్గా ${need} రావాలి`,
     en: (name, need) => `${name}'s turn. You need exactly ${need} to reach the summit`,

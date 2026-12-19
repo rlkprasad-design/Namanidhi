@@ -164,6 +164,31 @@ function centerOf(n, board) {
   return { x: offset + (indexFromLeft + 0.5) * CELL_W, y: (board.rows.length - 1 - row + 0.5) * CELL_H };
 }
 
+// A lotus of `petals` petals that opens from the centre.
+function lotusSvg(color, petals) {
+  let out = '<svg class="lad-lotus-bloom" viewBox="-50 -50 100 100">';
+  const r = 42;
+  for (let k = 0; k < petals; k++) {
+    const a = (k * 360) / petals;
+    out += `<g transform="rotate(${a})"><ellipse class="pt" style="animation-delay:${(k * 55).toFixed(0)}ms" cx="0" cy="${-r / 2}" rx="${Math.max(4, Math.min(11, (Math.PI * r) / petals * 0.7)).toFixed(1)}" ry="${r / 2}" fill="${color}" fill-opacity="0.88" stroke="#fff" stroke-opacity="0.6" stroke-width="0.8"/></g>`;
+  }
+  return `${out}<circle r="7" fill="#fff6d6" stroke="${color}" stroke-width="2"/></svg>`;
+}
+
+// The thousand-petalled lotus: rings of petals, coloured through the seven chakras.
+function sahasraraSvg(colors) {
+  let out = '<svg class="lad-lotus-bloom big" viewBox="-60 -60 120 120">';
+  const rings = [[44, 30], [38, 26], [32, 22], [26, 18], [20, 14], [14, 10]];
+  rings.forEach(([r, n], ri) => {
+    const color = colors[colors.length - 1 - (ri % colors.length)];
+    for (let k = 0; k < n; k++) {
+      const a = (k * 360) / n + (ri % 2 ? 180 / n : 0);
+      out += `<g transform="rotate(${a.toFixed(2)})"><ellipse class="pt" style="animation-delay:${ri * 260 + k * 18}ms" cx="0" cy="${-r * 0.62}" rx="${Math.max(2.2, (Math.PI * r) / n * 0.42).toFixed(1)}" ry="${(r * 0.62).toFixed(1)}" fill="${color}" fill-opacity="0.7" stroke="#fff" stroke-opacity="0.45" stroke-width="0.4"/></g>`;
+    }
+  });
+  return `${out}<circle r="6" fill="#fff6d6" stroke="#d9a93a" stroke-width="1.6"/></svg>`;
+}
+
 // Each ladder or snake carries the rows it touches, so it can fade with them.
 function artGroup(inner, a, b, board) {
   return `<g class="lad-item" data-lo="${Math.min(rowOf(a, board), rowOf(b, board))}">${inner}</g>`;
@@ -421,7 +446,9 @@ function runGame(ctx, game) {
     const overlay = el(`
       <div class="lad-overlay" role="dialog" aria-modal="true">
         <div class="lad-card lad-win">
+          <div class="lad-sahasrara" aria-hidden="true">${sahasraraSvg(board.chakras.map((c) => c.color))}</div>
           <h2 class="display">${escapeHtml(t('laddersWinTitle', winner.name))}</h2>
+          <p class="lad-sahasrara-note">${t('laddersSahasrara')}</p>
           <p>${t('laddersWinBlessing')}</p>
           <p class="stats-note">${t('laddersStats', saved.played, saved.won, saved.correct, saved.asked)}</p>
           <div class="btn-row">
@@ -433,6 +460,25 @@ function runGame(ctx, game) {
     screen.appendChild(overlay);
     overlay.querySelector('[data-again]').addEventListener('click', () => startGame(ctx, config));
     overlay.querySelector('[data-menu]').addEventListener('click', () => showLaddersMenu(ctx));
+  }
+
+  // ---- a lotus blossoms for each chakra a player newly reaches
+
+  const boardEl = screen.querySelector('[data-board]');
+  async function bloom(band) {
+    const c = board.chakras[band];
+    const node = el(`<div class="lad-bloom" aria-hidden="true">${lotusSvg(c.color, Math.min(c.petals, 16), false)}<div class="lad-bloom-name" style="color:${c.color}">${escapeHtml(c.name[lang])}</div></div>`);
+    boardEl.appendChild(node);
+    await sleep(2300);
+    node.remove();
+  }
+  async function announceChakras(player) {
+    const top = chakraOf(player.pos, board);
+    while (alive() && bandReached[player.index] < top) {
+      const band = ++bandReached[player.index];
+      say(t('laddersChakra', player.name, board.chakras[band].name[lang]));
+      if (band < board.chakras.length - 1) await bloom(band); // the last one blossoms on the win screen
+    }
   }
 
   // ---- the game loop
@@ -457,15 +503,8 @@ function runGame(ctx, game) {
       say(t('laddersRolled', player.name, roll));
       await walk(player, target);
       if (!alive()) return;
-      const band = chakraOf(player.pos, board);
-      if (band > bandReached[player.index]) {
-        bandReached[player.index] = band;
-        if (band > 0) {
-          say(t('laddersChakra', player.name, board.chakras[band].name[lang]));
-          await sleep(player.computer ? 1300 : 1600);
-          if (!alive()) return;
-        }
-      }
+      await announceChakras(player);
+      if (!alive()) return;
       const effect = landingEffect(player.pos, board);
       let extraRoll = false;
 
@@ -476,6 +515,8 @@ function runGame(ctx, game) {
         const from = player.pos;
         say(t('laddersLadderMsg', player.name, nameOf(l), from, effect.to));
         await jump(player, effect.to);
+        await announceChakras(player);
+        if (!alive()) return;
       } else if (effect.type === 'snake') {
         const s = board.raw.snakes.find((x) => x.id === effect.id);
         const from = player.pos;
