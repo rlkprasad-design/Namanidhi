@@ -239,17 +239,23 @@ export function daysElapsedInclusive(dateStr) {
   return Math.round((todayDay - startDay) / 86400000) + 1;
 }
 
+// The daily average only counts days the player actually did japam, so
+// days off (a count of zero) do not drag the average down.
+function distinctActiveDays(list) {
+  return new Set(list.filter((e) => (e.count || 0) > 0).map((e) => new Date(e.occurred_at).toDateString())).size;
+}
+
 export function getLocalJapamTotals(lang = 'te', playerName) {
   const list = readLog(japamLogKey(lang, playerName));
   const today = new Date().toDateString();
   const total = list.reduce((sum, e) => sum + (e.count || 0), 0);
-  const firstOccurredAt = list.reduce((min, e) => (!min || e.occurred_at < min ? e.occurred_at : min), null);
+  const activeDays = distinctActiveDays(list);
   return {
     total,
     today: list
       .filter((e) => new Date(e.occurred_at).toDateString() === today)
       .reduce((sum, e) => sum + (e.count || 0), 0),
-    average: firstOccurredAt ? Math.round(total / daysElapsedInclusive(firstOccurredAt)) : 0,
+    average: activeDays ? Math.round(total / activeDays) : 0,
   };
 }
 

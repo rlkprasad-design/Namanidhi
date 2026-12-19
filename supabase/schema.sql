@@ -126,7 +126,8 @@ select
   p.display_name,
   jl.language,
   coalesce(sum(jl.count), 0) as total_count,
-  min(jl.occurred_at) as first_logged_at
+  min(jl.occurred_at) as first_logged_at,
+  count(distinct (jl.occurred_at at time zone 'Asia/Kolkata')::date) as active_days
 from players p
 join japam_log jl on jl.player_id = p.id
 group by p.display_name, jl.language
