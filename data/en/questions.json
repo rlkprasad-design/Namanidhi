@@ -1,30 +1,6 @@
 {
   "entries": [
     {
-      "word": "RAMA",
-      "meaning": "Prince of Ayodhya, Vishnu's avatar",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "SITA",
-      "meaning": "Rama's wife, also called Janaki",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "LAKSHMANA",
-      "meaning": "Rama's devoted younger brother",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "HANUMAN",
-      "meaning": "Rama's great devotee, son of Vayu",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "KRISHNA",
       "meaning": "Vishnu's avatar, Yashoda's beloved son",
       "difficulty": "easy",
@@ -85,12 +61,6 @@
       "source": "ramayana"
     },
     {
-      "word": "BHARATA",
-      "meaning": "Rama's brother, who ruled Ayodhya in his place",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "SHATRUGHNA",
       "meaning": "Youngest of the four royal brothers of Ayodhya",
       "difficulty": "easy",
@@ -128,7 +98,7 @@
     },
     {
       "word": "DWARAKA",
-      "meaning": "Krishna's kingdom by the sea",
+      "meaning": "Krishna's capital by the sea, near a Jyotirlinga",
       "difficulty": "easy",
       "source": "kshetram"
     },
@@ -170,7 +140,7 @@
     },
     {
       "word": "NARASIMHA",
-      "meaning": "The man-lion avatar of Vishnu",
+      "meaning": "Vishnu's fourth avatar",
       "difficulty": "medium",
       "source": "purana"
     },
@@ -230,7 +200,7 @@
     },
     {
       "word": "SATYABHAMA",
-      "meaning": "One of Krishna's queens, known for her pride",
+      "meaning": "One of Krishna's queens, a byword for pride",
       "difficulty": "medium",
       "source": "mahabharata"
     },
@@ -589,12 +559,6 @@
       "source": "ramayana"
     },
     {
-      "word": "DANDAKARANYA",
-      "meaning": "The forest Rama wandered through",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "ASHOKAVANAM",
       "meaning": "The garden where Sita was held captive",
       "difficulty": "easy",
@@ -662,7 +626,7 @@
     },
     {
       "word": "KUNTI",
-      "meaning": "Mother of the Pandavas",
+      "meaning": "Birth mother of the first three Pandavas",
       "difficulty": "easy",
       "source": "mahabharata"
     },
@@ -848,7 +812,7 @@
     },
     {
       "word": "PARIKSHIT",
-      "meaning": "The king who heard the Bhagavatam",
+      "meaning": "The king who heard the Bhagavatam, Arjuna's grandson",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
@@ -1011,7 +975,7 @@
     {
       "word": "TRILOKESHA",
       "meaning": "Lord of the three worlds",
-      "difficulty": "difficult",
+      "difficulty": "medium",
       "source": "purana"
     },
     {
@@ -1174,12 +1138,6 @@
       "word": "SHANMUKHA",
       "meaning": "The six-faced one",
       "difficulty": "medium",
-      "source": "karthikeya"
-    },
-    {
-      "word": "KUMARASWAMY",
-      "meaning": "Son of Shiva and Parvati",
-      "difficulty": "easy",
       "source": "karthikeya"
     },
     {
@@ -1394,7 +1352,7 @@
     },
     {
       "word": "SUSHENA",
-      "meaning": "The vanara physician who helped bring the healing herbs",
+      "meaning": "The vanara physician, a key figure in the Sanjivani episode",
       "difficulty": "medium",
       "source": "ramayana"
     },
@@ -1533,12 +1491,6 @@
     {
       "word": "PUROCHANA",
       "meaning": "Duryodhana's minister who built the house of lac",
-      "difficulty": "medium",
-      "source": "mahabharata"
-    },
-    {
-      "word": "CHARVAKA",
-      "meaning": "The demon who denounced Yudhishthira after the war",
       "difficulty": "medium",
       "source": "mahabharata"
     },
@@ -1705,12 +1657,6 @@
       "source": "bhagavatam"
     },
     {
-      "word": "HAMSA",
-      "meaning": "Kamsa's friend, a wrestler",
-      "difficulty": "medium",
-      "source": "bhagavatam"
-    },
-    {
       "word": "CHANURA",
       "meaning": "Kamsa's wrestler, slain by Krishna",
       "difficulty": "medium",
@@ -1865,24 +1811,6 @@
       "meaning": "The controversial killing of Vali by Rama while hidden",
       "difficulty": "medium",
       "source": "ramayana"
-    },
-    {
-      "word": "LAKSHAGRAHA",
-      "meaning": "The house of lac built by Duryodhana to kill the Pandavas",
-      "difficulty": "easy",
-      "source": "mahabharata"
-    },
-    {
-      "word": "ARANYAVASAM",
-      "meaning": "The twelve years the Pandavas spent in exile in the forest",
-      "difficulty": "easy",
-      "source": "mahabharata"
-    },
-    {
-      "word": "AJNATAVASAM",
-      "meaning": "The year the Pandavas spent in hiding at Virata's court",
-      "difficulty": "easy",
-      "source": "mahabharata"
     },
     {
       "word": "RASA LEELA",
@@ -2329,12 +2257,6 @@
       "source": "bhakti"
     },
     {
-      "word": "VIDURA NITI",
-      "meaning": "Vidura's counsel on ethics and governance to Dhritarashtra",
-      "difficulty": "medium",
-      "source": "mahabharata"
-    },
-    {
       "word": "SATYAKI",
       "meaning": "Yadava warrior and kinsman of Krishna who fought for the Pandavas",
       "difficulty": "medium",
@@ -2425,12 +2347,6 @@
       "source": "ramayana"
     },
     {
-      "word": "ANGULIYAKAM",
-      "meaning": "The ring Rama sent to Sita through Hanuman",
-      "difficulty": "medium",
-      "source": "ramayana"
-    },
-    {
       "word": "SANJIVANI",
       "meaning": "The life-restoring herb Hanuman brought",
       "difficulty": "easy",
@@ -2457,12 +2373,6 @@
     {
       "word": "DADHIMUKHA",
       "meaning": "Sugriva's uncle and guardian of Madhuvana",
-      "difficulty": "difficult",
-      "source": "ramayana"
-    },
-    {
-      "word": "MADHUVANAM",
-      "meaning": "The honey grove of Sugriva that the vanaras feasted in",
       "difficulty": "difficult",
       "source": "ramayana"
     },

@@ -336,6 +336,11 @@ h1, h2, h3, .display {
 }
 .mode-btn .display { font-size: 1.6rem; margin-bottom: 6px; color: var(--gold-light); }
 .mode-btn .sub { color: var(--cream); opacity: 0.85; }
+.mode-btn.glow { position: relative; overflow: hidden; border-color: var(--gold-light); animation: modeGlow 2.6s ease-in-out infinite; }
+.mode-btn.glow::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 240, 200, 0.28), transparent); transform: skewX(-18deg); animation: modeShine 3.6s ease-in-out infinite; pointer-events: none; }
+@keyframes modeGlow { 0%, 100% { box-shadow: 0 0 0 6px rgba(240, 210, 139, 0.22), 0 0 14px 2px rgba(240, 210, 139, 0.35), 0 12px 30px rgba(0, 0, 0, 0.35); } 50% { box-shadow: 0 0 0 8px rgba(240, 210, 139, 0.38), 0 0 34px 8px rgba(240, 210, 139, 0.6), 0 12px 30px rgba(0, 0, 0, 0.35); } }
+@keyframes modeShine { 0% { left: -40%; } 55%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .mode-btn.glow, .mode-btn.glow::after { animation: none; } .mode-btn.glow { box-shadow: 0 0 0 8px rgba(240, 210, 139, 0.38), 0 0 26px 6px rgba(240, 210, 139, 0.5); } }
 .mode-btn.new { box-shadow: 0 0 0 6px rgba(201, 150, 46, 0.22), 0 12px 30px rgba(0, 0, 0, 0.35); }
 .difficulty-filter {
   display: flex;
