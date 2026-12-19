@@ -333,7 +333,7 @@ const STRINGS = {
     en: "Roll the dice and move ahead. Stop at the foot of a ladder and the virtue lifts you up. Stop on a snake's head and you can escape the bite by answering a question correctly. Stop on a square with a lotus and a correct answer earns another roll. The first to land exactly on 108 wins; if the roll is too big, you stay where you are.",
     kn: 'ಪಾಸೆ ಹಾಕಿ ಮುಂದೆ ಸಾಗಿ. ಏಣಿಯ ಬುಡದಲ್ಲಿ ನಿಂತರೆ ಸದ್ಗುಣ ನಿಮ್ಮನ್ನು ಮೇಲಕ್ಕೆ ಎತ್ತುತ್ತದೆ. ಹಾವಿನ ತಲೆಯ ಮೇಲೆ ನಿಂತರೆ, ಒಂದು ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ ಕಡಿತದಿಂದ ಪಾರಾಗಬಹುದು. ತಾವರೆ ಗುರುತಿನ ಮನೆಯಲ್ಲಿ ನಿಂತರೆ, ಪ್ರಶ್ನೆಗೆ ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ ಮತ್ತೆ ಪಾಸೆ ಹಾಕಬಹುದು. ಸರಿಯಾಗಿ 108 ತಲುಪಿದ ಮೊದಲಿಗರು ಗೆಲ್ಲುತ್ತಾರೆ; ಪಾಸೆ ಹೆಚ್ಚು ಬಂದರೆ ನೀವು ಇದ್ದಲ್ಲೇ ಇರುತ್ತೀರಿ.',
   },
-  laddersVsComputer: { te: 'కంప్యూటర్‌తో ఆడండి', en: 'Play against the computer', kn: 'ಕಂಪ್ಯೂಟರ್ ಜೊತೆ ಆಡಿ' },
+  laddersVsComputer: { te: 'నామితో ఆడండి', en: 'Play with Naami', kn: 'ನಾಮಿ ಜೊತೆ ಆಡಿ' },
   laddersPlayersBtn: {
     te: (n) => `${n} ఆటగాళ్ళు (ఒకే ఫోన్‌లో)`,
     en: (n) => `${n} players (pass the device)`,
@@ -343,7 +343,7 @@ const STRINGS = {
   laddersVirtues: { te: 'సద్గుణాలు (నిచ్చెనలు)', en: 'Virtues (ladders)', kn: 'ಸದ್ಗುಣಗಳು (ಏಣಿಗಳು)' },
   laddersVices: { te: 'దుర్గుణాలు (పాములు)', en: 'Vices (snakes)', kn: 'ದುರ್ಗುಣಗಳು (ಹಾವುಗಳು)' },
   laddersClose: { te: 'మూసివేయి', en: 'Close', kn: 'ಮುಚ್ಚಿ' },
-  laddersComputerName: { te: 'కంప్యూటర్', en: 'Computer', kn: 'ಕಂಪ್ಯೂಟರ್' },
+  laddersComputerName: { te: 'నామి', en: 'Naami', kn: 'ನಾಮಿ' },
   laddersPlayerN: { te: (n) => `ఆటగాడు ${n}`, en: (n) => `Player ${n}`, kn: (n) => `ಆಟಗಾರ ${n}` },
   laddersYourTurn: { te: (name) => `${name} వంతు`, en: (name) => `${name}'s turn`, kn: (name) => `${name} ಅವರ ಸರದಿ` },
   laddersRoll: { te: 'పాచిక వేయండి', en: 'Roll the dice', kn: 'ಪಾಸೆ ಹಾಕಿ' },
