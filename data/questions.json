@@ -1,38 +1,8 @@
 {
   "entries": [
     {
-      "word": "రాముడు",
-      "meaning": "అయోధ్య రాజు, విష్ణువు అవతారం",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "సీత",
-      "meaning": "రాముని పత్ని, జానకి",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "లక్ష్మణుడు",
-      "meaning": "రాముని సోదరుడు, నిత్య సేవకుడు",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "భరతుడు",
-      "meaning": "రాముని సోదరుడు, రాజ్యాన్ని త్యజించినవాడు",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "శత్రుఘ్నుడు",
       "meaning": "రాముని సోదరుడు, లక్ష్మణుని కవలవాడు",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "హనుమంతుడు",
-      "meaning": "రామభక్తుడు, వాయుపుత్రుడు",
       "difficulty": "easy",
       "source": "ramayana"
     },
@@ -163,18 +133,6 @@
       "source": "ramayana"
     },
     {
-      "word": "దండకారణ్యం",
-      "meaning": "రాముడు సంచరించిన అరణ్యం",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "సేతుబంధనం",
-      "meaning": "రాముడు లంకకు నిర్మించిన వారధి",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "అశోకవనం",
       "meaning": "సీత బంధించబడిన ఉద్యానవనం",
       "difficulty": "easy",
@@ -248,7 +206,7 @@
     },
     {
       "word": "కుంతి",
-      "meaning": "పాండవుల తల్లి",
+      "meaning": "మొదటి ముగ్గురు పాండవుల కన్నతల్లి",
       "difficulty": "easy",
       "source": "mahabharata"
     },
@@ -458,7 +416,7 @@
     },
     {
       "word": "కంసుడు",
-      "meaning": "మథురా రాజు, కృష్ణుని మేనమామ, దుష్టుడు",
+      "meaning": "మథుర రాజు, కృష్ణుని మేనమామ, దుష్టుడు",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
@@ -476,7 +434,7 @@
     },
     {
       "word": "సత్యభామ",
-      "meaning": "కృష్ణుని పత్ని",
+      "meaning": "కృష్ణుని పత్నులలో అతిశయానికి మారుపేరు.",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
@@ -500,7 +458,7 @@
     },
     {
       "word": "పరీక్షిత్తు",
-      "meaning": "భాగవతం వినిన రాజు",
+      "meaning": "భాగవతం వినిన రాజు, అర్జునుని మనుమడు.",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
@@ -548,13 +506,13 @@
     },
     {
       "word": "కూర్మావతారం",
-      "meaning": "విష్ణువు తాబేలు అవతారం",
+      "meaning": "విష్ణువు రెండవ అవతారం",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
     {
       "word": "నరసింహావతారం",
-      "meaning": "విష్ణువు నరసింహ అవతారం",
+      "meaning": "విష్ణువు నాల్గవ అవతారం",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
@@ -566,7 +524,7 @@
     },
     {
       "word": "కల్క్యావతారం",
-      "meaning": "విష్ణువు భవిష్యత్ అవతారం",
+      "meaning": "విష్ణువు రాబోయే అవతారం",
       "difficulty": "easy",
       "source": "bhagavatam"
     },
@@ -699,7 +657,7 @@
     {
       "word": "త్రిలోకేశ",
       "meaning": "మూడు లోకాలకు అధిపతి",
-      "difficulty": "difficult"
+      "difficulty": "medium"
     },
     {
       "word": "సహస్రాక్ష",
@@ -753,7 +711,7 @@
     },
     {
       "word": "ద్వారక",
-      "meaning": "శ్రీకృష్ణుని రాజధాని, ద్వాదశ జ్యోతిర్లింగాలలో సమీపం",
+      "meaning": "శ్రీకృష్ణుని రాజధాని, ఒక జ్యోతిర్లింగానికి సమీపం.",
       "difficulty": "easy"
     },
     {
@@ -903,12 +861,6 @@
       "source": "karthikeya"
     },
     {
-      "word": "కుమారస్వామి",
-      "meaning": "శివపార్వతుల పుత్రుడు",
-      "difficulty": "easy",
-      "source": "karthikeya"
-    },
-    {
       "word": "వేలాయుధుడు",
       "meaning": "శూలాన్నిఆయుధంగా ధరించినవాడు",
       "difficulty": "medium",
@@ -952,7 +904,7 @@
     },
     {
       "word": "అర్ధనారీశ్వరుడు",
-      "meaning": "శివపార్వతులు కలిసిన అర్ధనారీశ్వర రూపం",
+      "meaning": "శివపార్వతులు కలిసిన రూపం",
       "difficulty": "medium",
       "source": "shiva_family"
     },
@@ -1150,7 +1102,7 @@
     },
     {
       "word": "సుషేణుడు",
-      "meaning": "వానర వైద్యుడు, సంజీవని తెచ్చుటలో సహకరించినవాడు",
+      "meaning": "వానర వైద్యుడు, సంజీవని ఘట్టం లో ముఖ్యుడు.",
       "difficulty": "medium",
       "source": "ramayana"
     },
@@ -1307,12 +1259,6 @@
     {
       "word": "పురోచనుడు",
       "meaning": "లక్క ఇంటిని నిర్మించిన దుర్యోధనుని మంత్రి",
-      "difficulty": "medium",
-      "source": "mahabharata"
-    },
-    {
-      "word": "చార్వాకుడు",
-      "meaning": "యుద్ధానంతరం ధర్మరాజును దూషించిన రాక్షసుడు",
       "difficulty": "medium",
       "source": "mahabharata"
     },
@@ -1475,12 +1421,6 @@
     {
       "word": "రేవతి",
       "meaning": "బలరాముని పత్ని",
-      "difficulty": "medium",
-      "source": "bhagavatam"
-    },
-    {
-      "word": "హంసుడు",
-      "meaning": "కంసుని మిత్రుడు, మల్లయోధుడు",
       "difficulty": "medium",
       "source": "bhagavatam"
     },
@@ -1675,24 +1615,6 @@
       "meaning": "దేవతల తల్లి, కశ్యప ప్రజాపతి భార్య",
       "difficulty": "easy",
       "source": "purana"
-    },
-    {
-      "word": "లక్కఇల్లు",
-      "meaning": "దుర్యోధనుడు పాండవులను చంపడానికి కట్టించిన కుట్రపూరిత గృహం",
-      "difficulty": "easy",
-      "source": "mahabharata"
-    },
-    {
-      "word": "అరణ్యవాసం",
-      "meaning": "జూదంలో ఓడిన పాండవులు పన్నెండేళ్ళు అడవిలో గడిపిన కాలం",
-      "difficulty": "easy",
-      "source": "mahabharata"
-    },
-    {
-      "word": "అజ్ఞాతవాసం",
-      "meaning": "పాండవులు విరాట రాజ్యంలో మారువేషాలలో ఏడాది గడిపిన కాలం",
-      "difficulty": "easy",
-      "source": "mahabharata"
     },
     {
       "word": "రాసలీల",
@@ -1990,7 +1912,7 @@
     },
     {
       "word": "శూరసేనుడు",
-      "meaning": "కుంతి జన్మతండ్రి, యాదవ రాజు",
+      "meaning": "కుంతి కన్నతండ్రి, యాదవ రాజు",
       "difficulty": "medium",
       "source": "mahabharata"
     },
@@ -2086,7 +2008,7 @@
     },
     {
       "word": "ముత్తుస్వామి దీక్షితార్",
-      "meaning": "కర్ణాటక సంగీత త్రయంలో ఒకడు",
+      "meaning": "కర్ణాటక సంగీత త్రయంలో ఒకడు, గురుగుహ పద ప్రయోగం ప్రతి కృతి లో ఉంటుంది.",
       "difficulty": "medium",
       "source": "bhakti"
     },
@@ -2241,30 +2163,6 @@
       "source": "bhakti"
     },
     {
-      "word": "శ్రీకృష్ణరాయబారం",
-      "meaning": "శాంతి కోసం కృష్ణుడు హస్తినాపురానికి వెళ్ళి దుర్యోధనుని కోరిన ఘటన",
-      "difficulty": "easy",
-      "source": "mahabharata"
-    },
-    {
-      "word": "సంజయరాయబారం",
-      "meaning": "ధృతరాష్ట్రుని దూతగా సంజయుడు పాండవుల వద్దకు వెళ్ళిన ఘట్టం",
-      "difficulty": "medium",
-      "source": "mahabharata"
-    },
-    {
-      "word": "విదురనీతి",
-      "meaning": "ధృతరాష్ట్రునికి విదురుడు బోధించిన రాజనీతి, ధర్మోపదేశం",
-      "difficulty": "medium",
-      "source": "mahabharata"
-    },
-    {
-      "word": "సనత్సుజాతీయం",
-      "meaning": "సనత్సుజాత మహర్షి ఉపదేశించిన ఆధ్యాత్మిక జ్ఞానం",
-      "difficulty": "difficult",
-      "source": "mahabharata"
-    },
-    {
       "word": "సాత్యకి",
       "meaning": "కృష్ణుని బంధువు, పాండవుల పక్షాన పోరాడిన యాదవ వీరుడు",
       "difficulty": "medium",
@@ -2343,12 +2241,6 @@
       "source": "mahabharata"
     },
     {
-      "word": "ఖాండవదహనం",
-      "meaning": "కృష్ణార్జునులు అగ్నికి ఖాండవవనాన్ని ఆహుతి ఇచ్చిన ఘటన",
-      "difficulty": "medium",
-      "source": "mahabharata"
-    },
-    {
       "word": "రాజసూయయాగం",
       "meaning": "ధర్మరాజు చక్రవర్తిగా చేసిన మహాయజ్ఞం",
       "difficulty": "medium",
@@ -2403,20 +2295,8 @@
       "source": "ramayana"
     },
     {
-      "word": "సముద్రలంఘనం",
-      "meaning": "హనుమంతుడు సముద్రాన్ని దాటి లంక చేరిన ఘట్టం",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
       "word": "చూడామణి",
       "meaning": "సీత హనుమంతునికి గుర్తుగా ఇచ్చిన శిరోమణి",
-      "difficulty": "medium",
-      "source": "ramayana"
-    },
-    {
-      "word": "అంగుళీయకం",
-      "meaning": "రాముడు హనుమంతుని ద్వారా సీతకు పంపిన ఉంగరం",
       "difficulty": "medium",
       "source": "ramayana"
     },
@@ -2424,18 +2304,6 @@
       "word": "శింశుపావృక్షం",
       "meaning": "అశోకవనంలో హనుమంతుడు సీతను కనుగొన్న చెట్టు",
       "difficulty": "difficult",
-      "source": "ramayana"
-    },
-    {
-      "word": "విభీషణశరణాగతి",
-      "meaning": "విభీషణుడు రాముని శరణు కోరిన ఘట్టం",
-      "difficulty": "medium",
-      "source": "ramayana"
-    },
-    {
-      "word": "లక్ష్మణమూర్ఛ",
-      "meaning": "ఇంద్రజిత్తు శక్తి వల్ల లక్ష్మణుడు స్పృహ కోల్పోయిన ఘటన",
-      "difficulty": "medium",
       "source": "ramayana"
     },
     {
@@ -2475,38 +2343,8 @@
       "source": "ramayana"
     },
     {
-      "word": "భరతమిలాపం",
-      "meaning": "చిత్రకూటంలో భరతుడు రాముని కలిసిన ఘట్టం",
-      "difficulty": "medium",
-      "source": "ramayana"
-    },
-    {
-      "word": "పాదుకాపట్టాభిషేకం",
-      "meaning": "రాముని పాదుకలను సింహాసనంపై ఉంచి భరతుడు పాలించిన ఘటన",
-      "difficulty": "medium",
-      "source": "ramayana"
-    },
-    {
-      "word": "శ్రీరామపట్టాభిషేకం",
-      "meaning": "అయోధ్యలో శ్రీరాముని రాజ్యాభిషేకం",
-      "difficulty": "easy",
-      "source": "ramayana"
-    },
-    {
-      "word": "సుగ్రీవపట్టాభిషేకం",
-      "meaning": "వాలివధ తర్వాత సుగ్రీవుని కిష్కింధ రాజ్యాభిషేకం",
-      "difficulty": "difficult",
-      "source": "ramayana"
-    },
-    {
       "word": "దధిముఖుడు",
       "meaning": "సుగ్రీవుని మేనమామ, మధువనం కాపలాదారు",
-      "difficulty": "difficult",
-      "source": "ramayana"
-    },
-    {
-      "word": "మధువనం",
-      "meaning": "సుగ్రీవుని మధువనాన్ని వానరులు ఆస్వాదించిన తోట",
       "difficulty": "difficult",
       "source": "ramayana"
     },
@@ -2517,30 +2355,6 @@
       "source": "ramayana"
     },
     {
-      "word": "రుక్మిణీకళ్యాణం",
-      "meaning": "శ్రీకృష్ణుడు రుక్మిణిని వివాహం చేసుకున్న ఘట్టం",
-      "difficulty": "easy",
-      "source": "bhagavatam"
-    },
-    {
-      "word": "పారిజాతాపహరణం",
-      "meaning": "సత్యభామ కోసం కృష్ణుడు ఇంద్రలోకం నుండి పారిజాతం తెచ్చిన ఘటన",
-      "difficulty": "medium",
-      "source": "bhagavatam"
-    },
-    {
-      "word": "కుచేలోపాఖ్యానం",
-      "meaning": "సుదాముడు అటుకులతో కృష్ణుని దర్శించిన కథ",
-      "difficulty": "easy",
-      "source": "bhagavatam"
-    },
-    {
-      "word": "ఉలూఖలబంధనం",
-      "meaning": "యశోద బాలకృష్ణుని రోలుకు కట్టిన ఘట్టం",
-      "difficulty": "medium",
-      "source": "bhagavatam"
-    },
-    {
       "word": "యమళార్జునభంగం",
       "meaning": "రోలుతో లాగి కృష్ణుడు ఇరు మద్దిచెట్లను కూల్చిన ఘటన",
       "difficulty": "difficult",
@@ -2549,12 +2363,6 @@
     {
       "word": "నలకూబరమణిగ్రీవులు",
       "meaning": "మద్దిచెట్లుగా మారి కృష్ణునిచే శాపవిమోచనం పొందిన కుబేరపుత్రులు",
-      "difficulty": "difficult",
-      "source": "bhagavatam"
-    },
-    {
-      "word": "బ్రహ్మమోహనం",
-      "meaning": "బాలకృష్ణుని గోపబాలకులను బ్రహ్మ దాచిన ఘట్టం",
       "difficulty": "difficult",
       "source": "bhagavatam"
     },
@@ -2592,12 +2400,6 @@
       "word": "నృగమహారాజు",
       "meaning": "ఊసరవెల్లిగా మారి కృష్ణునిచే విముక్తి పొందిన రాజు",
       "difficulty": "difficult",
-      "source": "bhagavatam"
-    },
-    {
-      "word": "ధ్రువచరిత్ర",
-      "meaning": "ధ్రువుడు తపస్సుతో ధ్రువపదం పొందిన కథ",
-      "difficulty": "easy",
       "source": "bhagavatam"
     },
     {
@@ -2639,12 +2441,6 @@
     {
       "word": "కాంచీపురం",
       "meaning": "మోక్షదాయక సప్తపురులలో ఒకటి, కామాక్షి క్షేత్రం",
-      "difficulty": "medium",
-      "source": "kshetram"
-    },
-    {
-      "word": "మధురమీనాక్షి",
-      "meaning": "మదురైలోని మీనాక్షి సుందరేశ్వరుల ఆలయం",
       "difficulty": "medium",
       "source": "kshetram"
     },
