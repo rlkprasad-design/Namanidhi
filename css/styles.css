@@ -965,3 +965,12 @@ h1, h2, h3, .display {
 @keyframes ladPetal { from { transform: scale(0.05); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes ladBloomFade { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lad-bloom { animation: none; } .lad-lotus-bloom .pt { animation: none; } }
+
+/* Message cards over the board */
+.lad-flash { position: absolute; left: 50%; top: 42%; width: min(86%, 340px); transform: translate(-50%, -50%); z-index: 7; pointer-events: none; text-align: center; padding: 14px 16px 16px; border-radius: 18px; background: rgba(60, 12, 22, 0.94); border: 2px solid var(--gold); color: var(--cream); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55); animation: ladFlash var(--ms, 1700ms) ease both; }
+.lad-flash-who { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; color: var(--gold-light); font-size: 1.1rem; }
+.lad-flash-big { font-size: 5rem; line-height: 1.05; font-weight: 800; color: var(--gold); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+.lad-flash-line { font-size: 1.15rem; line-height: 1.35; margin-top: 4px; }
+.lad-bloom-who { font-weight: 700; color: var(--cream); font-size: 1.05rem; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
+@keyframes ladFlash { 0% { opacity: 0; transform: translate(-50%, -46%) scale(0.88); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lad-flash { animation: ladFlashStatic var(--ms, 1700ms) steps(1, end) both; } @keyframes ladFlashStatic { 0%, 90% { opacity: 1; } 100% { opacity: 0; } } }
