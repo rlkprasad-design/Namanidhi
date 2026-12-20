@@ -1,5 +1,5 @@
 {
-  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a three-chamber tower: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on). chamberRows gives the row index where the second and third chambers begin (rectangle 11x4, square 7x7, then a triangle narrowing to the single summit square, Paramapadam). chakras colour the squares in seven bands whose sizes follow the petal counts. Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
+  "_about": "Board for the Paramapada Sopanam mode (js/ladders.js). 108 squares laid out as a three-chamber tower: rows lists the width of each row from the bottom (row 1 runs left to right, row 2 right to left, and so on). chamberRows gives the row index where the second and third chambers begin (rectangle 11x4, square 7x7, then a triangle narrowing to the single summit square, Paramapadam). chakras colour the squares in seven bands, each made of whole rows so the boundaries run level across the tower; their thickness roughly follows the petal counts (4, 6, 10, 12, 16, 2). Ladders are virtues, snakes are vices. Positions are shared by all languages; names and meanings are per language. Checked by scripts/validate-ladders.js.",
   "size": 108,
   "rows": [
     11,
@@ -27,7 +27,7 @@
     {
       "id": "muladhara",
       "from": 1,
-      "to": 9,
+      "to": 11,
       "color": "#e0443a",
       "name": {
         "te": "మూలాధారం",
@@ -38,8 +38,8 @@
     },
     {
       "id": "svadhisthana",
-      "from": 10,
-      "to": 21,
+      "from": 12,
+      "to": 22,
       "color": "#f08a2c",
       "name": {
         "te": "స్వాధిష్ఠానం",
@@ -50,8 +50,8 @@
     },
     {
       "id": "manipura",
-      "from": 22,
-      "to": 43,
+      "from": 23,
+      "to": 44,
       "color": "#f2cf3a",
       "name": {
         "te": "మణిపూరకం",
@@ -62,8 +62,8 @@
     },
     {
       "id": "anahata",
-      "from": 44,
-      "to": 68,
+      "from": 45,
+      "to": 65,
       "color": "#4fb36a",
       "name": {
         "te": "అనాహతం",
@@ -74,8 +74,8 @@
     },
     {
       "id": "vishuddha",
-      "from": 69,
-      "to": 103,
+      "from": 66,
+      "to": 102,
       "color": "#4aa3e0",
       "name": {
         "te": "విశుద్ధి",
@@ -86,7 +86,7 @@
     },
     {
       "id": "ajna",
-      "from": 104,
+      "from": 103,
       "to": 107,
       "color": "#6b6de0",
       "name": {

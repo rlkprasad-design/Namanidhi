@@ -392,6 +392,11 @@ const STRINGS = {
     en: 'The thousand-petalled lotus has blossomed',
     kn: 'ಸಹಸ್ರದಳ ಕಮಲ ಅರಳಿತು',
   },
+  laddersHowMany: { te: 'ఎంతమంది ఆడుతున్నారు?', en: 'How many people are playing?', kn: 'ಎಷ್ಟು ಜನ ಆಡುತ್ತಿದ್ದಾರೆ?' },
+  laddersNameFor: { te: (n) => `ఆటగాడు ${n} పేరు`, en: (n) => `Name of player ${n}`, kn: (n) => `ಆಟಗಾರ ${n} ಹೆಸರು` },
+  laddersNaamiJoins: { te: 'నామి కూడా ఆడుతుంది', en: 'Naami joins the game', kn: 'ನಾಮಿ ಕೂಡ ಆಡುತ್ತದೆ' },
+  laddersBegin: { te: 'ఆట ప్రారంభించండి', en: 'Begin the game', kn: 'ಆಟ ಆರಂಭಿಸಿ' },
+  laddersMaxPlayers: { te: (n) => `గరిష్ఠంగా ${n} మంది ఆడవచ్చు`, en: (n) => `Up to ${n} can play`, kn: (n) => `ಗರಿಷ್ಠ ${n} ಜನ ಆಡಬಹುದು` },
   laddersNeedExact: {
     te: (name, need) => `${name} వంతు. పరమపదం చేరడానికి సరిగ్గా ${need} రావాలి`,
     en: (name, need) => `${name}'s turn. You need exactly ${need} to reach the summit`,

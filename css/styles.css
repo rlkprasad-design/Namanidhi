@@ -926,6 +926,8 @@ h1, h2, h3, .display {
 .lad-token.circle { border-radius: 50%; }
 .lad-token.square { border-radius: 18%; }
 .lad-token.triangle { clip-path: polygon(50% 4%, 97% 92%, 3% 92%); padding-top: 22%; }
+.lad-token.pentagon { clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); padding-top: 6%; }
+.lad-token.hexagon { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); }
 .lad-token.diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .lad-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 14px; }
 .lad-die { width: 64px; height: 64px; padding: 8px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); background: var(--cream); border-radius: 14px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); flex: none; }
@@ -974,3 +976,15 @@ h1, h2, h3, .display {
 .lad-bloom-who { font-weight: 700; color: var(--cream); font-size: 1.05rem; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
 @keyframes ladFlash { 0% { opacity: 0; transform: translate(-50%, -46%) scale(0.88); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lad-flash { animation: ladFlashStatic var(--ms, 1700ms) steps(1, end) both; } @keyframes ladFlashStatic { 0%, 90% { opacity: 1; } 100% { opacity: 0; } } }
+
+/* Game setup */
+.lad-setup { max-width: 420px; margin: 0 auto; text-align: center; }
+.lad-setup-title { margin: 8px 0 6px; font-weight: 700; color: var(--gold-light); }
+.lad-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 8px; }
+.lad-stepper .btn { min-width: 52px; font-size: 1.5rem; padding: 6px 0; }
+.lad-count { font-size: 2.2rem; font-weight: 800; min-width: 2ch; color: var(--gold); }
+.lad-names { display: grid; gap: 8px; margin: 6px 0 10px; }
+.lad-name { font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--gold); background: var(--cream); color: var(--maroon); }
+.lad-naami-opt { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--cream); margin: 4px 0; font-size: 1.05rem; }
+.lad-naami-opt input { width: 22px; height: 22px; accent-color: var(--gold); }
+.lad-setup-note { min-height: 1.3em; font-size: 0.85rem; opacity: 0.85; margin: 2px 0 6px; }
