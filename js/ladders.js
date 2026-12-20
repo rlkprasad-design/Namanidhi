@@ -15,7 +15,10 @@ const TOKEN_STYLES = [
   { shape: 'square', color: '#1f5a8a' },
   { shape: 'triangle', color: '#2f7a45' },
   { shape: 'diamond', color: '#6a3d8f' },
+  { shape: 'pentagon', color: '#b8651b' },
+  { shape: 'hexagon', color: '#0f7f7a' },
 ];
+const MAX_PLAYERS = TOKEN_STYLES.length;
 
 const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Messages the player has to read keep their full time even with reduced
@@ -43,9 +46,21 @@ const FADE_KEY = 'namanidhi.laddersFade';
 function getFade() { try { return localStorage.getItem(FADE_KEY) === '1'; } catch { return false; } }
 function setFade(on) { try { localStorage.setItem(FADE_KEY, on ? '1' : '0'); } catch { /* ignore */ } }
 
+const SETUP_KEY = 'namanidhi.laddersSetup';
+function loadSetup(state) {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(SETUP_KEY) || '{}'); } catch { /* ignore */ }
+  const humans = Math.max(1, Math.min(MAX_PLAYERS, Number(s.humans) || 1));
+  const names = Array.isArray(s.names) ? s.names.slice(0, MAX_PLAYERS) : [];
+  if (!names[0] && state.playerName) names[0] = state.playerName;
+  return { humans, naami: humans === 1 ? true : s.naami !== false && humans < MAX_PLAYERS, names };
+}
+function saveSetup(s) { try { localStorage.setItem(SETUP_KEY, JSON.stringify(s)); } catch { /* ignore */ } }
+
 export function showLaddersMenu(ctx) {
-  const { el, setScreen, topBar, languageToggle, t, state, showHome } = ctx;
+  const { el, setScreen, topBar, languageToggle, t, state, showHome, escapeHtml } = ctx;
   const stats = getLaddersStats(state.playerName);
+  const setup = loadSetup(state);
   const screen = el(`
     <div class="lad-menu">
       <div class="title-block">
@@ -53,26 +68,61 @@ export function showLaddersMenu(ctx) {
         <p class="tagline">${t('laddersSub')}</p>
       </div>
       <p class="lad-howto">${t('laddersHowTo')}</p>
-      <div class="lad-menu-buttons">
-        <button type="button" class="btn btn-primary" data-start="1">${t('laddersVsComputer')}</button>
-        <button type="button" class="btn btn-secondary" data-start="2">${t('laddersPlayersBtn', 2)}</button>
-        <button type="button" class="btn btn-secondary" data-start="3">${t('laddersPlayersBtn', 3)}</button>
-        <button type="button" class="btn btn-secondary" data-start="4">${t('laddersPlayersBtn', 4)}</button>
-        <button type="button" class="btn btn-link" data-key>${t('laddersBoardKey')}</button>
-        <label class="lad-fade-opt"><input type="checkbox" data-fade${getFade() ? ' checked' : ''}> ${t('laddersFade')}</label>
+      <div class="lad-setup">
+        <p class="lad-setup-title">${t('laddersHowMany')}</p>
+        <div class="lad-stepper">
+          <button type="button" class="btn btn-secondary" data-step="-1" aria-label="-">&minus;</button>
+          <span class="lad-count" data-count aria-live="polite">${setup.humans}</span>
+          <button type="button" class="btn btn-secondary" data-step="1" aria-label="+">+</button>
+        </div>
+        <div class="lad-names" data-names></div>
+        <label class="lad-naami-opt"><input type="checkbox" data-naami> ${t('laddersNaamiJoins')}</label>
+        <p class="lad-setup-note" data-note></p>
+        <div class="lad-menu-buttons">
+          <button type="button" class="btn btn-primary" data-begin>${t('laddersBegin')}</button>
+          <button type="button" class="btn btn-link" data-key>${t('laddersBoardKey')}</button>
+          <label class="lad-fade-opt"><input type="checkbox" data-fade${getFade() ? ' checked' : ''}> ${t('laddersFade')}</label>
+        </div>
       </div>
       ${stats.played ? `<p class="stats-note">${t('laddersStats', stats.played, stats.won, stats.correct, stats.asked)}</p>` : ''}
     </div>
   `);
   screen.prepend(languageToggle(() => showLaddersMenu(ctx)));
   screen.prepend(topBar({ backAction: showHome }));
-  screen.querySelectorAll('[data-start]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const n = Number(btn.dataset.start);
-      const fade = screen.querySelector('[data-fade]').checked;
-      setFade(fade);
-      startGame(ctx, { ...(n === 1 ? { humans: 1, computer: true } : { humans: n, computer: false }), fade });
-    });
+  const namesEl = screen.querySelector('[data-names]');
+  const countEl = screen.querySelector('[data-count]');
+  const naamiEl = screen.querySelector('[data-naami]');
+  const noteEl = screen.querySelector('[data-note]');
+  naamiEl.checked = setup.naami;
+  function drawNames() {
+    // Keep what has already been typed when the number changes.
+    const typed = [...namesEl.querySelectorAll('input')].map((i) => i.value);
+    typed.forEach((v, i) => { if (i < setup.names.length) setup.names[i] = v; });
+    namesEl.innerHTML = '';
+    for (let i = 0; i < setup.humans; i++) {
+      const input = el(`<input type="text" class="lad-name" maxlength="20" autocomplete="off" aria-label="${escapeHtml(t('laddersNameFor', i + 1))}" placeholder="${escapeHtml(t('laddersNameFor', i + 1))}">`);
+      input.value = setup.names[i] || '';
+      namesEl.appendChild(input);
+    }
+    countEl.textContent = String(setup.humans);
+    // A single person always plays with Naami; at the limit nobody more can join.
+    if (setup.humans === 1) { naamiEl.checked = true; naamiEl.disabled = true; setup.naami = true; }
+    else if (setup.humans >= MAX_PLAYERS) { naamiEl.checked = false; naamiEl.disabled = true; setup.naami = false; }
+    else naamiEl.disabled = false;
+    noteEl.textContent = setup.humans + (naamiEl.checked ? 1 : 0) >= MAX_PLAYERS ? t('laddersMaxPlayers', MAX_PLAYERS) : '';
+  }
+  screen.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    setup.humans = Math.max(1, Math.min(MAX_PLAYERS, setup.humans + Number(b.dataset.step)));
+    drawNames();
+  }));
+  naamiEl.addEventListener('change', () => { setup.naami = naamiEl.checked; drawNames(); });
+  drawNames();
+  screen.querySelector('[data-begin]').addEventListener('click', () => {
+    const names = [...namesEl.querySelectorAll('input')].map((i) => i.value.trim());
+    const fade = screen.querySelector('[data-fade]').checked;
+    setFade(fade);
+    saveSetup({ humans: setup.humans, naami: naamiEl.checked, names });
+    startGame(ctx, { humans: setup.humans, computer: naamiEl.checked, names, fade });
   });
   screen.querySelector('[data-key]').addEventListener('click', async () => {
     try { openKey(ctx, screen, await loadBoard()); } catch { /* shown on game start instead */ }
@@ -103,12 +153,34 @@ function openKey(ctx, host, board) {
 
 // ---------------------------------------------------------------- game
 
+// The questions come from the whole library: the main question bank plus the
+// stotram and Sai Satcharitra packs. Big packs (a thousand names) are sampled
+// so they do not drown out everything else. Read-only: the packs themselves
+// are not changed.
+async function loadGamePool(ctx, lang) {
+  const base = await ctx.loadEntryPool(lang);
+  let packs = [];
+  try {
+    const [stotrams, sai] = await Promise.all([ctx.loadStotrams(lang), ctx.loadSaiSatcharitra(lang)]);
+    packs = [...stotrams, ...sai].map((p) => p.entries).filter((e) => Array.isArray(e) && e.length);
+  } catch { /* fall back to the main bank alone */ }
+  const seen = new Set(base.map((e) => e.word));
+  const out = base.slice();
+  for (const entries of packs) {
+    const pick = entries.length > 120 ? entries.slice().sort(() => Math.random() - 0.5).slice(0, 120) : entries;
+    for (const e of pick) {
+      if (e && e.word && e.meaning && ['easy', 'medium', 'difficult'].includes(e.difficulty) && !seen.has(e.word)) { seen.add(e.word); out.push(e); }
+    }
+  }
+  return out;
+}
+
 async function startGame(ctx, config) {
   const { t, setScreen, el, state, loadEntryPool, getLang } = ctx;
   let board;
   let pool;
   try {
-    [board, pool] = await Promise.all([loadBoard(), loadEntryPool(getLang())]);
+    [board, pool] = await Promise.all([loadBoard(), loadGamePool(ctx, getLang())]);
   } catch {
     setScreen(el(`<div><p class="tagline">${t('laddersLoadError')}</p><div class="btn-row"><button type="button" class="btn btn-primary" data-retry>${t('back')}</button></div></div>`));
     ctx.root.querySelector('[data-retry]').addEventListener('click', () => showLaddersMenu(ctx));
@@ -116,7 +188,8 @@ async function startGame(ctx, config) {
   }
   const players = [];
   for (let i = 0; i < config.humans; i++) {
-    players.push({ name: i === 0 && state.playerName ? state.playerName : t('laddersPlayerN', i + 1), computer: false, pos: 0, style: TOKEN_STYLES[players.length] });
+    const typed = (config.names && config.names[i]) || '';
+    players.push({ name: typed || (i === 0 && state.playerName ? state.playerName : t('laddersPlayerN', i + 1)), computer: false, pos: 0, style: TOKEN_STYLES[players.length] });
   }
   if (config.computer) players.push({ name: t('laddersComputerName'), computer: true, pos: 0, style: TOKEN_STYLES[players.length] });
   players.forEach((p, i) => { p.index = i; });
@@ -192,11 +265,6 @@ function sahasraraSvg(colors) {
   return `${out}<circle r="6" fill="#fff6d6" stroke="#d9a93a" stroke-width="1.6"/></svg>`;
 }
 
-// Each ladder or snake carries the rows it touches, so it can fade with them.
-function artGroup(inner, a, b, board) {
-  return `<g class="lad-item" data-lo="${Math.min(rowOf(a, board), rowOf(b, board))}">${inner}</g>`;
-}
-
 function ladderSvg(l, board) {
   const a = centerOf(l.foot, board);
   const b = centerOf(l.top, board);
@@ -255,7 +323,10 @@ function runGame(ctx, game) {
           <div class="lad-zoom" data-zoom>
           <div class="lad-cells" style="grid-template-columns:repeat(${widest(board) * 2}, 1fr);grid-template-rows:repeat(${board.rows.length}, 1fr)">${boardCellsHtml(board)}</div>
           <svg class="lad-art" viewBox="0 0 ${geometry(board).W} ${geometry(board).H}" preserveAspectRatio="none" aria-hidden="true">
-            ${board.raw.ladders.map((l) => artGroup(ladderSvg(l, board), l.foot, l.top, board)).join('')}${board.raw.snakes.map((sn) => artGroup(snakeSvg(sn, board), sn.head, sn.tail, board)).join('')}
+            <defs><clipPath id="ladVisible"><rect data-clip x="0" y="0" width="${geometry(board).W}" height="${geometry(board).H}"/></clipPath></defs>
+            <g clip-path="url(#ladVisible)">
+            ${board.raw.ladders.map((l) => ladderSvg(l, board)).join('')}${board.raw.snakes.map((sn) => snakeSvg(sn, board)).join('')}
+            </g>
           </svg>
           <div class="lad-tokens" data-tokens></div>
           </div>
@@ -293,12 +364,15 @@ function runGame(ctx, game) {
   let revealAll = false;
   const bandReached = players.map(() => -1);
   const cellEls = [...screen.querySelectorAll('.lad-cell')];
-  const itemEls = [...screen.querySelectorAll('.lad-item')];
+  const clipEl = screen.querySelector('[data-clip]');
   const zoomEl = screen.querySelector('[data-zoom]');
   function applyFade() {
     const minRow = config.fade && !revealAll ? Math.min(...players.map((p) => rowOf(p.pos, board))) : -1;
     cellEls.forEach((c) => c.classList.toggle('gone', Number(c.dataset.row) < minRow));
-    itemEls.forEach((g) => g.classList.toggle('gone', Number(g.dataset.lo) < minRow));
+    // Ladders and snakes are cut at the edge of the rows that remain, so the
+    // part still in view stays visible instead of the whole drawing vanishing.
+    const geo = geometry(board);
+    clipEl.setAttribute('height', minRow > 0 ? (board.rows.length - minRow) * CELL_H : geo.H);
     // The rows that remain grow to fill the board: scaled from the top
     // centre, as far as the width of the lowest remaining row allows.
     const { W, H } = geometry(board);

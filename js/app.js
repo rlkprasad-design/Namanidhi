@@ -621,7 +621,7 @@ function showHome() {
 // rather than importing them, so app.js stays the only owner of them.
 function showLadders() {
   showLaddersMenu({
-    root, el, setScreen, topBar, languageToggle, escapeHtml, t, getLang, state, showHome, loadEntryPool,
+    root, el, setScreen, topBar, languageToggle, escapeHtml, t, getLang, state, showHome, loadEntryPool, loadStotrams, loadSaiSatcharitra,
   });
 }
 
