@@ -821,6 +821,96 @@
       "meaning": "ಶುಂಭ ನಿಶುಂಭರ ಸೇನಾನಿಗಳು, ಕಾಳಿಯಿಂದ ಸಂಹರಿಸಲ್ಪಟ್ಟವರು",
       "difficulty": "difficult",
       "source": "purana"
+    },
+    {
+      "word": "ನಚಿಕೇತ",
+      "meaning": "ಯಮನ ಬಳಿ ಹೋಗಿ ಮೃತ್ಯುರಹಸ್ಯವನ್ನು ತಿಳಿದ ಬಾಲಕ",
+      "difficulty": "easy",
+      "source": "purana"
+    },
+    {
+      "word": "ವಸಿಷ್ಠ",
+      "meaning": "ಶ್ರೀರಾಮನ ಕುಲಗುರು, ಇಕ್ಷ್ವಾಕು ವಂಶದ ಪುರೋಹಿತ",
+      "difficulty": "medium",
+      "source": "ramayana"
+    },
+    {
+      "word": "ದ್ರೋಣ",
+      "meaning": "ಕೌರವ ಪಾಂಡವರಿಗೆ ಅಸ್ತ್ರವಿದ್ಯೆ ಕಲಿಸಿದ ಗುರು",
+      "difficulty": "easy",
+      "source": "mahabharata"
+    },
+    {
+      "word": "ಭಗೀರಥ",
+      "meaning": "ತಪಸ್ಸಿನಿಂದ ಗಂಗೆಯನ್ನು ಭೂಮಿಗೆ ತಂದ ರಾಜ",
+      "difficulty": "medium",
+      "source": "purana"
+    },
+    {
+      "word": "ಶಿಬಿ",
+      "meaning": "ಶರಣು ಬಂದ ಪಾರಿವಾಳವನ್ನು ಕಾಪಾಡಲು ತನ್ನ ಮಾಂಸವನ್ನು ಕೊಟ್ಟ ರಾಜ",
+      "difficulty": "medium",
+      "source": "purana"
+    },
+    {
+      "word": "ರಾಮಾನುಜ",
+      "meaning": "ವಿಶಿಷ್ಟಾದ್ವೈತವನ್ನು ಬೋಧಿಸಿದ ಆಚಾರ್ಯ",
+      "difficulty": "medium",
+      "source": "bhakti"
+    },
+    {
+      "word": "ಆದಿಶಂಕರ",
+      "meaning": "ಅದ್ವೈತ ವೇದಾಂತವನ್ನು ಬೋಧಿಸಿ ನಾಲ್ಕು ಪೀಠಗಳನ್ನು ಸ್ಥಾಪಿಸಿದ ಆಚಾರ್ಯ",
+      "difficulty": "medium",
+      "source": "bhakti"
+    },
+    {
+      "word": "ಅನ್ನಮಾಚಾರ್ಯ",
+      "meaning": "ತಿರುಮಲ ವೆಂಕಟೇಶ್ವರನ ಮೇಲೆ ಸಾವಿರಾರು ಕೀರ್ತನೆಗಳನ್ನು ರಚಿಸಿದ ವಾಗ್ಗೇಯಕಾರ",
+      "difficulty": "medium",
+      "source": "bhakti"
+    },
+    {
+      "word": "ಪೋತನ",
+      "meaning": "ತೆಲುಗು ಮಹಾಭಾಗವತವನ್ನು ರಚಿಸಿದ ಕವಿ",
+      "difficulty": "easy",
+      "source": "bhakti"
+    },
+    {
+      "word": "ಶಿರಡಿ",
+      "meaning": "ಸಾಯಿಬಾಬಾ ವಾಸಿಸಿದ ಮಹಾರಾಷ್ಟ್ರದ ಪುಣ್ಯಕ್ಷೇತ್ರ",
+      "difficulty": "easy",
+      "source": "kshetram"
+    },
+    {
+      "word": "ದ್ವಾರಕಾಮಾಯಿ",
+      "meaning": "ಶಿರಡಿಯಲ್ಲಿ ಸಾಯಿಬಾಬಾ ವಾಸಿಸಿದ ಮಸೀದಿ",
+      "difficulty": "medium",
+      "source": "kshetram"
+    },
+    {
+      "word": "ಕಾಂಚಿ",
+      "meaning": "ಏಳು ಮೋಕ್ಷಪುರಿಗಳಲ್ಲಿ ಒಂದಾದ ತಮಿಳುನಾಡಿನ ನಗರ",
+      "difficulty": "medium",
+      "source": "kshetram"
+    },
+    {
+      "word": "ಶೃಂಗೇರಿ",
+      "meaning": "ಆದಿಶಂಕರರು ಸ್ಥಾಪಿಸಿದ ದಕ್ಷಿಣ ಪೀಠವಿರುವ ಕ್ಷೇತ್ರ",
+      "difficulty": "medium",
+      "source": "kshetram"
+    },
+    {
+      "word": "ಹಂಪಿ",
+      "meaning": "ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯವಿರುವ ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯದ ರಾಜಧಾನಿ",
+      "difficulty": "medium",
+      "source": "kshetram"
+    },
+    {
+      "word": "ನಾಸಿಕ್",
+      "meaning": "ಗೋದಾವರಿ ತೀರದಲ್ಲಿ ಪಂಚವಟಿ ಇರುವ ನಗರ",
+      "difficulty": "easy",
+      "source": "kshetram"
     }
   ]
 }
