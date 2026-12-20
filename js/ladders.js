@@ -18,6 +18,9 @@ const TOKEN_STYLES = [
 ];
 
 const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Messages the player has to read keep their full time even with reduced
+// motion (that setting removes movement, not reading time).
+const hold = (ms) => new Promise((r) => setTimeout(r, window.__namaTestFast ? 40 : ms));
 const sleep = (ms) => new Promise((r) => setTimeout(r, reducedMotion() ? Math.min(ms, 60) : ms));
 
 let boardPromise = null;
@@ -332,7 +335,23 @@ function runGame(ctx, game) {
       <div class="lad-player${i === current ? ' active' : ''}">${tokenSwatch(p, true)}<span class="lad-pname">${escapeHtml(p.name)}</span><span class="lad-ppos">${p.pos || t('laddersStartSquare')}</span></div>`).join('');
   }
 
+  const boardEl = screen.querySelector('[data-board]');
   const say = (msg) => { statusEl.textContent = msg; };
+
+  // A message card in the middle of the board, so it is seen where the player
+  // is already looking (no scrolling up to the status line). It fades away by
+  // itself; the status line still carries the same words for screen readers.
+  async function flash(player, { big = '', line = '', ms = 1700, named = true }) {
+    if (line) say(line);
+    const node = el(`<div class="lad-flash" style="--ms:${ms}ms" aria-hidden="true">
+      <div class="lad-flash-who">${tokenSwatch(player, true)}${named ? `<span>${escapeHtml(player.name)}</span>` : ''}</div>
+      ${big !== '' ? `<div class="lad-flash-big">${escapeHtml(String(big))}</div>` : ''}
+      ${line ? `<div class="lad-flash-line">${escapeHtml(line)}</div>` : ''}
+    </div>`);
+    boardEl.appendChild(node);
+    await hold(ms);
+    node.remove();
+  }
 
   function leaveToMenu() {
     cancelled = true;
@@ -464,12 +483,11 @@ function runGame(ctx, game) {
 
   // ---- a lotus blossoms for each chakra a player newly reaches
 
-  const boardEl = screen.querySelector('[data-board]');
-  async function bloom(band) {
+  async function bloom(band, player) {
     const c = board.chakras[band];
-    const node = el(`<div class="lad-bloom" aria-hidden="true">${lotusSvg(c.color, Math.min(c.petals, 16), false)}<div class="lad-bloom-name" style="color:${c.color}">${escapeHtml(c.name[lang])}</div></div>`);
+    const node = el(`<div class="lad-bloom" aria-hidden="true">${lotusSvg(c.color, Math.min(c.petals, 16), false)}<div class="lad-bloom-who">${escapeHtml(player.name)}</div><div class="lad-bloom-name" style="color:${c.color}">${escapeHtml(c.name[lang])}</div></div>`);
     boardEl.appendChild(node);
-    await sleep(2300);
+    await hold(2600);
     node.remove();
   }
   async function announceChakras(player) {
@@ -477,7 +495,7 @@ function runGame(ctx, game) {
     while (alive() && bandReached[player.index] < top) {
       const band = ++bandReached[player.index];
       say(t('laddersChakra', player.name, board.chakras[band].name[lang]));
-      if (band < board.chakras.length - 1) await bloom(band); // the last one blossoms on the win screen
+      if (band < board.chakras.length - 1) await bloom(band, player); // the last one blossoms on the win screen
     }
   }
 
@@ -494,13 +512,12 @@ function runGame(ctx, game) {
       const target = moveBy(player.pos, roll, board);
       if (target === player.pos) {
         // Exact finish: too big a roll is not played.
-        say(t('laddersTooFar', player.name, roll, need));
-        await sleep(player.computer ? 1500 : 1900);
+        await flash(player, { big: roll, line: t('laddersTooFar', player.name, roll, need), ms: 2600, named: false });
         if (!alive()) return;
         current = (current + 1) % players.length;
         continue;
       }
-      say(t('laddersRolled', player.name, roll));
+      await flash(player, { big: roll, line: `${player.pos || t('laddersStartSquare')} → ${target}`, ms: 1500 });
       await walk(player, target);
       if (!alive()) return;
       await announceChakras(player);
@@ -513,7 +530,7 @@ function runGame(ctx, game) {
       if (effect.type === 'ladder') {
         const l = board.raw.ladders.find((x) => x.id === effect.id);
         const from = player.pos;
-        say(t('laddersLadderMsg', player.name, nameOf(l), from, effect.to));
+        await flash(player, { line: t('laddersLadderMsg', player.name, nameOf(l), from, effect.to), ms: 2300, named: false });
         await jump(player, effect.to);
         await announceChakras(player);
         if (!alive()) return;
@@ -523,35 +540,33 @@ function runGame(ctx, game) {
         // A snake's bite is only escaped with a hard question and tricky options.
         revealAll = true;
         applyFade();
+        if (player.computer) await flash(player, { line: t('laddersAvoidBite', nameOf(s)), ms: 2000, named: false });
         const right = await ask(player, { difficulty: 'difficult', confusing: true, strict: true }, t('laddersAvoidBite', nameOf(s)));
         if (!alive()) return;
         if (right) {
-          say(player.computer ? t('laddersComputerEscaped', player.name) : t('laddersEscaped'));
-          await sleep(player.computer ? 1500 : 900);
+          await flash(player, { line: player.computer ? t('laddersComputerEscaped', player.name) : t('laddersEscaped'), ms: 1900, named: false });
           revealAll = false;
           applyFade();
         } else {
           if (player.computer) {
-            say(t('laddersComputerBitten', player.name));
-            await sleep(1300);
+            await flash(player, { line: t('laddersComputerBitten', player.name), ms: 2000, named: false });
             if (!alive()) return;
           }
-          say(t('laddersSnakeMsg', player.name, nameOf(s), from, effect.to));
+          await flash(player, { line: t('laddersSnakeMsg', player.name, nameOf(s), from, effect.to), ms: 2300, named: false });
           await jump(player, effect.to);
           revealAll = false;
           applyFade();
         }
       } else if (effect.type === 'nama') {
         // A lotus square can ask anything, from easy to difficult.
+        if (player.computer) await flash(player, { line: t('laddersNamaSquare'), ms: 1800, named: false });
         const right = await ask(player, { difficulty: null }, t('laddersNamaSquare'));
         if (!alive()) return;
         if (right) {
           extraRoll = true;
-          say(player.computer ? t('laddersComputerNamaRight', player.name) : t('laddersRollAgain'));
-          await sleep(player.computer ? 1500 : 800);
+          await flash(player, { line: player.computer ? t('laddersComputerNamaRight', player.name) : t('laddersRollAgain'), ms: 1900, named: false });
         } else if (right === false && player.computer) {
-          say(t('laddersComputerNamaWrong', player.name));
-          await sleep(1200);
+          await flash(player, { line: t('laddersComputerNamaWrong', player.name), ms: 1800, named: false });
         }
       }
       if (!alive()) return;
