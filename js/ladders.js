@@ -402,7 +402,7 @@ function runGame(ctx, game) {
       player.pos += 1;
       placeTokens(false);
       renderPlayers();
-      await sleep(170);
+      await sleep(250);
     }
   }
 
@@ -423,7 +423,34 @@ function runGame(ctx, game) {
   async function ask(player, qopts, introText) {
     const q = buildQuestion(pool, qopts.difficulty, used, Math.random, qopts);
     if (!q) return null;
-    if (player.computer) return computerAnswersCorrectly(q.difficulty);
+    if (player.computer) {
+      // Naami's turn is shown, not hidden: the question appears, she
+      // thinks for a moment, then her choice is marked.
+      const right = computerAnswersCorrectly(q.difficulty);
+      const wrongs = q.options.map((_, i) => i).filter((i) => i !== q.correctIndex);
+      const picked = right ? q.correctIndex : wrongs[Math.floor(Math.random() * wrongs.length)];
+      const view = el(`
+        <div class="lad-overlay" role="dialog" aria-modal="true">
+          <div class="lad-card">
+            <p class="lad-intro">${escapeHtml(introText)}</p>
+            <p class="lad-intro"><b>${escapeHtml(player.name)}</b></p>
+            <p class="lad-q-title">${t('laddersWhichName')}</p>
+            <p class="lad-q-meaning">${escapeHtml(q.meaning)}</p>
+            <div class="lad-options">${q.options.map((o) => `<button type="button" class="btn btn-secondary lad-option" disabled>${escapeHtml(o)}</button>`).join('')}</div>
+            <p class="lad-feedback" data-feedback></p>
+          </div>
+        </div>`);
+      screen.appendChild(view);
+      const btns = [...view.querySelectorAll('.lad-option')];
+      await hold(3200);
+      if (!alive()) { view.remove(); return null; }
+      btns[picked].classList.add(right ? 'right' : 'wrong');
+      if (!right) btns[q.correctIndex].classList.add('right');
+      view.querySelector('[data-feedback]').textContent = right ? t('laddersCorrect') : t('laddersWrong', q.word);
+      await hold(2600);
+      view.remove();
+      return right;
+    }
     stats.asked += 1;
     const overlay = el(`
       <div class="lad-overlay" role="dialog" aria-modal="true">
@@ -540,7 +567,6 @@ function runGame(ctx, game) {
         // A snake's bite is only escaped with a hard question and tricky options.
         revealAll = true;
         applyFade();
-        if (player.computer) await flash(player, { line: t('laddersAvoidBite', nameOf(s)), ms: 2000, named: false });
         const right = await ask(player, { difficulty: 'difficult', confusing: true, strict: true }, t('laddersAvoidBite', nameOf(s)));
         if (!alive()) return;
         if (right) {
@@ -559,7 +585,6 @@ function runGame(ctx, game) {
         }
       } else if (effect.type === 'nama') {
         // A lotus square can ask anything, from easy to difficult.
-        if (player.computer) await flash(player, { line: t('laddersNamaSquare'), ms: 1800, named: false });
         const right = await ask(player, { difficulty: null }, t('laddersNamaSquare'));
         if (!alive()) return;
         if (right) {
