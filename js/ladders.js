@@ -506,9 +506,7 @@ function runGame(ctx, game) {
       const view = el(`
         <div class="lad-overlay" role="dialog" aria-modal="true">
           <div class="lad-card">
-            <p class="lad-intro">${escapeHtml(introText)}</p>
             <p class="lad-intro"><b>${escapeHtml(player.name)}</b></p>
-            <p class="lad-q-title">${t('laddersWhichName')}</p>
             <p class="lad-q-meaning">${escapeHtml(q.meaning)}</p>
             <div class="lad-options">${q.options.map((o) => `<button type="button" class="btn btn-secondary lad-option" disabled>${escapeHtml(o)}</button>`).join('')}</div>
             <p class="lad-feedback" data-feedback></p>
@@ -529,8 +527,6 @@ function runGame(ctx, game) {
     const overlay = el(`
       <div class="lad-overlay" role="dialog" aria-modal="true">
         <div class="lad-card">
-          <p class="lad-intro">${escapeHtml(introText)}</p>
-          <p class="lad-q-title">${t('laddersWhichName')}</p>
           <p class="lad-q-meaning">${escapeHtml(q.meaning)}</p>
           <div class="lad-options">${q.options.map((o, i) => `<button type="button" class="btn btn-secondary lad-option" data-i="${i}">${escapeHtml(o)}</button>`).join('')}</div>
           <p class="lad-feedback" data-feedback aria-live="polite"></p>
