@@ -37,7 +37,14 @@ function loadBoard() {
   return boardPromise;
 }
 function buildBoardWithData(data) {
-  return { ...buildBoard(data), raw: data };
+  // layout.cells = [square, row, x, y, w, h] in picture pixels
+  const byN = {};
+  const rowBottom = [];
+  for (const [n, row, x, y, w, h] of data.layout.cells) {
+    byN[n] = { n, row, x, y, w, h };
+    rowBottom[row] = Math.max(rowBottom[row] || 0, y + h);
+  }
+  return { ...buildBoard(data), raw: data, layout: { ...data.layout, byN, rowBottom } };
 }
 
 // ---------------------------------------------------------------- menu
@@ -207,37 +214,28 @@ function tokenSwatch(player, small) {
   return `<span class="lad-token-wrap ${small ? 'small' : ''}"><span class="lad-token ${player.style.shape}" style="background:${player.style.color}">${player.index + 1}</span></span>`;
 }
 
-// The pyramid is drawn on a 170 by 193.2 canvas: the widest row (17 squares)
-// is 10 units per square, and every row is 13.8 units tall.
-const CELL_W = 20;
-const CELL_H = 17;
+// The board is the yogi picture (768 by 1024 pixels); every square is a
+// rectangle in picture pixels taken from data/ladders-board.json.
+const geometry = (board) => ({ W: board.layout.size[0], H: board.layout.size[1] });
 
-const widest = (board) => Math.max(...board.rows);
-
-function geometry(board) {
-  return { W: widest(board) * CELL_W, H: board.rows.length * CELL_H };
-}
+const LOTUS_SVG = `<svg class="lad-lotus" viewBox="0 0 24 24" aria-hidden="true"><g fill="#a1457a" fill-opacity="0.85"><ellipse cx="12" cy="8" rx="3" ry="6"/><ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(-50 12 17)"/><ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(50 12 17)"/></g><ellipse cx="12" cy="18.5" rx="8" ry="2" fill="#2f7a45" fill-opacity="0.7"/></svg>`;
 
 function boardCellsHtml(board) {
+  const { W, H } = geometry(board);
+  const chakraSquares = new Set(board.chakras.map((c) => c.from));
   let html = '';
-  const rows = board.rows.length;
-  const wide = widest(board);
   for (let n = 1; n <= board.size; n++) {
-    const { row, width, indexFromLeft } = squareToRowCol(n, board);
-    const cls = ['lad-cell', (row + indexFromLeft) % 2 ? 'alt' : '', board.chamberRows.includes(row) ? 'entry' : '', board.nama.has(n) ? 'nama' : '', n === board.size ? 'final' : ''].join(' ');
-    const chakra = board.chakras[chakraOf(n, board)];
-    const colStart = (wide - width) + 1 + indexFromLeft * 2;
-    html += `<div class="${cls}" data-row="${row}" style="grid-row:${rows - row};grid-column:${colStart} / span 2;--chakra:${chakra ? chakra.color : 'transparent'}"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
+    const c = board.layout.byN[n];
+    const cls = ['lad-cell', (c.row + Math.round(c.x / c.w)) % 2 ? 'alt' : '', board.nama.has(n) ? 'nama' : '', chakraSquares.has(n) ? 'chak' : '', n === board.size ? 'final' : ''].join(' ');
+    const pct = (v, total) => ((v / total) * 100).toFixed(3);
+    html += `<div class="${cls}" data-row="${c.row}" style="left:${pct(c.x, W)}%;top:${pct(c.y, H)}%;width:${pct(c.w, W)}%;height:${pct(c.h, H)}%"><span class="lad-num">${n}</span>${board.nama.has(n) ? LOTUS_SVG : ''}</div>`;
   }
   return html;
 }
 
-const LOTUS_SVG = `<svg class="lad-lotus" viewBox="0 0 24 24" aria-hidden="true"><g fill="#a1457a" fill-opacity="0.85"><ellipse cx="12" cy="8" rx="3" ry="6"/><ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(-50 12 17)"/><ellipse cx="12" cy="8" rx="3" ry="6" transform="rotate(50 12 17)"/></g><ellipse cx="12" cy="18.5" rx="8" ry="2" fill="#2f7a45" fill-opacity="0.7"/></svg>`;
-
 function centerOf(n, board) {
-  const { row, width, indexFromLeft } = squareToRowCol(n, board);
-  const offset = (widest(board) - width) * (CELL_W / 2);
-  return { x: offset + (indexFromLeft + 0.5) * CELL_W, y: (board.rows.length - 1 - row + 0.5) * CELL_H };
+  const c = board.layout.byN[n];
+  return { x: c.x + c.w / 2, y: c.y + c.h / 2 };
 }
 
 // A lotus of `petals` petals that opens from the centre.
@@ -271,10 +269,10 @@ function ladderSvg(l, board) {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const len = Math.hypot(dx, dy) || 1;
-  const nx = (-dy / len) * 3.0;
-  const ny = (dx / len) * 3.0;
+  const nx = (-dy / len) * 6.5;
+  const ny = (dx / len) * 6.5;
   let out = `<line x1="${a.x + nx}" y1="${a.y + ny}" x2="${b.x + nx}" y2="${b.y + ny}" class="lad-rail"/><line x1="${a.x - nx}" y1="${a.y - ny}" x2="${b.x - nx}" y2="${b.y - ny}" class="lad-rail"/>`;
-  const rungs = Math.max(2, Math.floor(len / 8));
+  const rungs = Math.max(2, Math.floor(len / 26));
   for (let i = 1; i < rungs; i++) {
     const f = i / rungs;
     const cx = a.x + dx * f;
@@ -294,15 +292,15 @@ function snakeSvg(s, board) {
   const py = dx / len;
   const pts = [];
   const steps = 28;
-  const waves = Math.max(2, Math.round(len / 38));
+  const waves = Math.max(2, Math.round(len / 120));
   for (let i = 0; i <= steps; i++) {
     const f = i / steps;
-    const amp = 4.5 * Math.sin(Math.PI * f);
+    const amp = 9 * Math.sin(Math.PI * f);
     const off = Math.sin(f * waves * Math.PI * 2) * amp;
     pts.push(`${(a.x + dx * f + px * off).toFixed(2)},${(a.y + dy * f + py * off).toFixed(2)}`);
   }
   const d = `M${pts.join(' L')}`;
-  return `<path d="${d}" class="lad-snake-outline"/><path d="${d}" class="lad-snake-body"/><circle cx="${a.x}" cy="${a.y}" r="4" class="lad-snake-head"/><circle cx="${a.x - 1.6}" cy="${a.y - 1.2}" r="0.9" fill="#fff"/><circle cx="${a.x + 1.6}" cy="${a.y - 1.2}" r="0.9" fill="#fff"/>`;
+  return `<path d="${d}" class="lad-snake-outline"/><path d="${d}" class="lad-snake-body"/><circle cx="${a.x}" cy="${a.y}" r="8" class="lad-snake-head"/><circle cx="${a.x - 3.2}" cy="${a.y - 2.6}" r="1.9" fill="#fff"/><circle cx="${a.x + 3.2}" cy="${a.y - 2.6}" r="1.9" fill="#fff"/>`;
 }
 
 function runGame(ctx, game) {
@@ -321,7 +319,8 @@ function runGame(ctx, game) {
       <div class="lad-board-wrap">
         <div class="lad-board" data-board style="aspect-ratio:${geometry(board).W} / ${geometry(board).H}">
           <div class="lad-zoom" data-zoom>
-          <div class="lad-cells" style="grid-template-columns:repeat(${widest(board) * 2}, 1fr);grid-template-rows:repeat(${board.rows.length}, 1fr)">${boardCellsHtml(board)}</div>
+          <img class="lad-bg" data-bg src="${board.layout.image}" alt="" draggable="false">
+          <div class="lad-cells">${boardCellsHtml(board)}</div>
           <svg class="lad-art" viewBox="0 0 ${geometry(board).W} ${geometry(board).H}" preserveAspectRatio="none" aria-hidden="true">
             <defs><clipPath id="ladVisible"><rect data-clip x="0" y="0" width="${geometry(board).W}" height="${geometry(board).H}"/></clipPath></defs>
             <g clip-path="url(#ladVisible)">
@@ -365,20 +364,24 @@ function runGame(ctx, game) {
   const bandReached = players.map(() => -1);
   const cellEls = [...screen.querySelectorAll('.lad-cell')];
   const clipEl = screen.querySelector('[data-clip]');
+  const bgEl = screen.querySelector('[data-bg]');
   const zoomEl = screen.querySelector('[data-zoom]');
   function applyFade() {
     const minRow = config.fade && !revealAll ? Math.min(...players.map((p) => rowOf(p.pos, board))) : -1;
     cellEls.forEach((c) => c.classList.toggle('gone', Number(c.dataset.row) < minRow));
-    // Ladders and snakes are cut at the edge of the rows that remain, so the
-    // part still in view stays visible instead of the whole drawing vanishing.
-    const geo = geometry(board);
-    clipEl.setAttribute('height', minRow > 0 ? (board.rows.length - minRow) * CELL_H : geo.H);
-    // The rows that remain grow to fill the board: scaled from the top
-    // centre, as far as the width of the lowest remaining row allows.
+    // The picture, the ladders and the snakes are cut at the edge of the
+    // rows that remain, so what is still in view stays visible.
     const { W, H } = geometry(board);
+    const keep = minRow > 0 ? board.layout.rowBottom[minRow] : H;
+    clipEl.setAttribute('height', keep);
+    bgEl.style.clipPath = minRow > 0 ? `inset(0 0 ${(((H - keep) / H) * 100).toFixed(2)}% 0)` : 'none';
+    // The rows that remain grow to fill the board: scaled from the top
+    // centre, as far as the widest remaining row allows.
     let scale = 1;
     if (minRow > 0) {
-      scale = Math.min(W / (Math.max(...board.rows.slice(minRow)) * CELL_W), H / ((board.rows.length - minRow) * CELL_H));
+      const left = Math.min(...Object.values(board.layout.byN).filter((c) => c.row >= minRow).map((c) => c.x));
+      const right = Math.max(...Object.values(board.layout.byN).filter((c) => c.row >= minRow).map((c) => c.x + c.w));
+      scale = Math.min(W / (right - left + 60), H / (keep + 24));
     }
     zoomEl.style.transform = scale > 1 ? `scale(${scale.toFixed(3)})` : '';
   }
