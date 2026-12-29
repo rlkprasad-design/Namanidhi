@@ -9,9 +9,19 @@ const err = (m) => errors.push(m);
 const size = board.size;
 if (!Array.isArray(board.rows) || board.rows.reduce((a, b) => a + b, 0) !== size) { console.log('✗ rows must add up to size\nFAILED'); process.exit(1); }
 if (board.rows[board.rows.length - 1] !== 1) { console.log('✗ the top row must be the single summit square\nFAILED'); process.exit(1); }
+if (board.layout) {
+  const cells = board.layout.cells;
+  if (cells.length !== size) err(`layout needs ${size} cells, found ${cells.length}`);
+  const perRow = {};
+  for (const [n, row] of cells) perRow[row] = (perRow[row] || 0) + 1;
+  board.rows.forEach((w, r) => { if (perRow[r] !== w) err(`layout row ${r} has ${perRow[r]} cells, rows says ${w}`); });
+  const seen = new Set(cells.map((c) => c[0]));
+  for (let n = 1; n <= size; n++) if (!seen.has(n)) err(`layout is missing square ${n}`);
+  for (const c of board.chakras || []) if (!seen.has(c.from)) err(`chakra ${c.id} starts on a square that is not on the board`);
+}
 const used = new Map(); // square -> role
 const claim = (sq, role) => {
-  if (!Number.isInteger(sq) || sq < 2 || sq >= size) { err(`${role}: square ${sq} must be a whole number from 2 to ${size - 1}`); return; }
+  if (!Number.isInteger(sq) || sq < 2 || sq > size) { err(`${role}: square ${sq} must be a whole number from 2 to ${size - 1}`); return; }
   if (used.has(sq)) err(`${role}: square ${sq} is already used as ${used.get(sq)}`);
   else used.set(sq, role);
 };
@@ -27,6 +37,7 @@ for (const s of board.snakes) {
   claim(s.head, `snake ${s.id} head`); claim(s.tail, `snake ${s.id} tail`);
 }
 for (const n of board.namaSquares) claim(n, `nama square`);
+for (const c of board.chakras || []) claim(c.from, `chakra ${c.id} icon`);
 for (const item of [...board.ladders, ...board.snakes]) {
   for (const f of ['name', 'meaning']) for (const lang of LANGS) {
     if (typeof item[f]?.[lang] !== 'string' || !item[f][lang].trim()) err(`${item.id}: missing ${f}.${lang}`);
