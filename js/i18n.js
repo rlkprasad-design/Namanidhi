@@ -322,7 +322,11 @@ const STRINGS = {
   gemMedium: { te: 'రత్నం', en: 'Gem', kn: 'ರತ್ನ' },
   gemDifficult: { te: 'వజ్రం', en: 'Diamond', kn: 'ವಜ್ರ' },
 
-  laddersTitle: { te: 'పరమపద సోపానం', en: 'Paramapada Sopanam', kn: 'ಪರಮಪದ ಸೋಪಾನ' },
+  laddersTitle: { te: 'మోక్ష పటం', en: 'Moksha Patam', kn: 'ಮೋಕ್ಷ ಪಟ' },
+  laddersAlso: { te: 'పరమపద సోపానం', en: 'Paramapada Sopanam', kn: 'ಪರಮಪದ ಸೋಪಾನ' },
+  laddersZoomIn: { te: 'పెద్దది చేయండి', en: 'Zoom in', kn: 'ದೊಡ್ಡದು ಮಾಡಿ' },
+  laddersZoomOut: { te: 'చిన్నది చేయండి', en: 'Zoom out', kn: 'ಚಿಕ್ಕದು ಮಾಡಿ' },
+  laddersZoomFind: { te: 'నా గడిని చూపించు', en: 'Show my square', kn: 'ನನ್ನ ಮನೆಯನ್ನು ತೋರಿಸಿ' },
   laddersSub: {
     te: 'పాచిక వేయండి, సద్గుణాలతో పైకి ఎక్కండి, దుర్గుణాల పాముల నుండి తప్పించుకోండి',
     en: 'Roll the dice, climb with virtues, escape the snakes of vices',
