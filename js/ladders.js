@@ -214,7 +214,7 @@ function tokenSwatch(player, small) {
   return `<span class="lad-token-wrap ${small ? 'small' : ''}"><span class="lad-token ${player.style.shape}" style="background:${player.style.color}">${player.index + 1}</span></span>`;
 }
 
-// The board is the yogi picture (768 by 1024 pixels); every square is a
+// The board is the yogi picture; every square is a
 // rectangle in picture pixels taken from data/ladders-board.json.
 const geometry = (board) => ({ W: board.layout.size[0], H: board.layout.size[1] });
 
@@ -316,8 +316,16 @@ function runGame(ctx, game) {
     <div class="lad-game">
       <div class="lad-players" data-players></div>
       <p class="lad-status" data-status aria-live="polite"></p>
+      <div class="lad-title-row"><span class="lad-title-main">${t('laddersTitle')}</span><span class="lad-title-sub">${t('laddersAlso')}</span></div>
       <div class="lad-board-wrap">
-        <div class="lad-board" data-board style="aspect-ratio:${geometry(board).W} / ${geometry(board).H}">
+       <div class="lad-view" data-view style="aspect-ratio:${geometry(board).W} / ${geometry(board).H}">
+        <div class="lad-zoom-ctl" data-zoomctl>
+          <button type="button" class="lad-zbtn" data-zin aria-label="${t('laddersZoomIn')}">+</button>
+          <button type="button" class="lad-zbtn" data-zout aria-label="${t('laddersZoomOut')}">&minus;</button>
+          <button type="button" class="lad-zbtn" data-zfind aria-label="${t('laddersZoomFind')}">&#9678;</button>
+        </div>
+        <div class="lad-pan" data-pan>
+        <div class="lad-board" data-board>
           <div class="lad-zoom" data-zoom>
           <img class="lad-bg" data-bg src="${board.layout.image}" alt="" draggable="false">
           <div class="lad-cells">${boardCellsHtml(board)}</div>
@@ -330,6 +338,8 @@ function runGame(ctx, game) {
           <div class="lad-tokens" data-tokens></div>
           </div>
         </div>
+        </div>
+       </div>
       </div>
       <div class="lad-controls">
         <div class="lad-die" data-die aria-hidden="true">${dieFaceHtml(1)}</div>
@@ -412,7 +422,97 @@ function runGame(ctx, game) {
       <div class="lad-player${i === current ? ' active' : ''}">${tokenSwatch(p, true)}<span class="lad-pname">${escapeHtml(p.name)}</span><span class="lad-ppos">${p.pos || t('laddersStartSquare')}</span></div>`).join('');
   }
 
-  const boardEl = screen.querySelector('[data-board]');
+  const boardEl = screen.querySelector('[data-view]');   // messages and blooms sit over the view, so they never zoom
+  const panEl = screen.querySelector('[data-pan]');
+
+  // ---- the player's own pinch zoom: two fingers to zoom, one finger to move
+  // around while zoomed, double tap to zoom in or out, plus + / - buttons.
+  // (This is separate from the rows that fade away.)
+  const uz = { s: 1, x: 0, y: 0 };
+  const ZMAX = 3;
+  function applyUserZoom() {
+    const r = boardEl.getBoundingClientRect();
+    uz.s = Math.min(ZMAX, Math.max(1, uz.s));
+    if (uz.s <= 1.001) { uz.s = 1; uz.x = 0; uz.y = 0; }
+    uz.x = Math.min(0, Math.max(r.width * (1 - uz.s), uz.x));
+    uz.y = Math.min(0, Math.max(r.height * (1 - uz.s), uz.y));
+    panEl.style.transform = uz.s > 1 ? `translate(${uz.x}px, ${uz.y}px) scale(${uz.s})` : '';
+    boardEl.classList.toggle('zoomed', uz.s > 1);
+  }
+  function zoomAt(px, py, ns) {
+    // keep the point under (px, py), in view pixels, where it is
+    const cx = (px - uz.x) / uz.s;
+    const cy = (py - uz.y) / uz.s;
+    uz.s = Math.min(ZMAX, Math.max(1, ns));
+    uz.x = px - cx * uz.s;
+    uz.y = py - cy * uz.s;
+    applyUserZoom();
+  }
+  function zoomButton(factor) {
+    const r = boardEl.getBoundingClientRect();
+    zoomAt(r.width / 2, r.height / 2, uz.s * factor);
+  }
+  function focusOn(player) {
+    const w = tokenEls[player.index];
+    const r = boardEl.getBoundingClientRect();
+    const tr = w.getBoundingClientRect();
+    const cx = (tr.left + tr.width / 2 - r.left - uz.x) / uz.s;
+    const cy = (tr.top + tr.height / 2 - r.top - uz.y) / uz.s;
+    const ns = Math.max(uz.s, 2.2);
+    uz.s = Math.min(ZMAX, ns);
+    uz.x = r.width / 2 - cx * uz.s;
+    uz.y = r.height / 2 - cy * uz.s;
+    applyUserZoom();
+  }
+  screen.querySelector('[data-zin]').addEventListener('click', () => zoomButton(1.5));
+  screen.querySelector('[data-zout]').addEventListener('click', () => zoomButton(1 / 1.5));
+  screen.querySelector('[data-zfind]').addEventListener('click', () => focusOn(players[current]));
+  screen.querySelector('[data-zoomctl]').addEventListener('pointerdown', (e) => e.stopPropagation());
+  {
+    const ptrs = new Map();
+    let pinch = null;
+    let lastTap = 0;
+    const mid = () => {
+      const [a, b] = [...ptrs.values()];
+      const r = boardEl.getBoundingClientRect();
+      return { x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top, d: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
+    boardEl.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { boardEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      if (ptrs.size === 2) {
+        const m = mid();
+        pinch = { d: m.d, s: uz.s, cx: (m.x - uz.x) / uz.s, cy: (m.y - uz.y) / uz.s };
+      } else if (ptrs.size === 1) {
+        const now = Date.now();
+        if (now - lastTap < 320) {
+          const r = boardEl.getBoundingClientRect();
+          zoomAt(e.clientX - r.left, e.clientY - r.top, uz.s > 1.2 ? 1 : 2.4);
+          lastTap = 0;
+        } else lastTap = now;
+      }
+    });
+    boardEl.addEventListener('pointermove', (e) => {
+      const prev = ptrs.get(e.pointerId);
+      if (!prev) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 2 && pinch) {
+        const m = mid();
+        uz.s = Math.min(ZMAX, Math.max(1, pinch.s * (m.d / pinch.d)));
+        uz.x = m.x - pinch.cx * uz.s;
+        uz.y = m.y - pinch.cy * uz.s;
+        applyUserZoom();
+      } else if (ptrs.size === 1 && uz.s > 1) {
+        uz.x += e.clientX - prev.x;
+        uz.y += e.clientY - prev.y;
+        applyUserZoom();
+      }
+    });
+    const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; };
+    boardEl.addEventListener('pointerup', up);
+    boardEl.addEventListener('pointercancel', up);
+  }
   const say = (msg) => { statusEl.textContent = msg; };
 
   // A message card in the middle of the board, so it is seen where the player
@@ -508,8 +608,8 @@ function runGame(ctx, game) {
       const picked = right ? q.correctIndex : wrongs[Math.floor(Math.random() * wrongs.length)];
       const view = el(`
         <div class="lad-overlay" role="dialog" aria-modal="true">
-          <div class="lad-card">
-            <p class="lad-intro"><b>${escapeHtml(player.name)}</b></p>
+          <div class="lad-card" style="border-color:${player.style.color}">
+            <div class="lad-q-who">${tokenSwatch(player, true)}<span>${escapeHtml(player.name)}</span></div>
             <p class="lad-q-meaning">${escapeHtml(q.meaning)}</p>
             <div class="lad-options">${q.options.map((o) => `<button type="button" class="btn btn-secondary lad-option" disabled>${escapeHtml(o)}</button>`).join('')}</div>
             <p class="lad-feedback" data-feedback></p>
@@ -529,7 +629,8 @@ function runGame(ctx, game) {
     stats.asked += 1;
     const overlay = el(`
       <div class="lad-overlay" role="dialog" aria-modal="true">
-        <div class="lad-card">
+        <div class="lad-card" style="border-color:${player.style.color}">
+          <div class="lad-q-who">${tokenSwatch(player, true)}<span>${escapeHtml(player.name)}</span></div>
           <p class="lad-q-meaning">${escapeHtml(q.meaning)}</p>
           <div class="lad-options">${q.options.map((o, i) => `<button type="button" class="btn btn-secondary lad-option" data-i="${i}">${escapeHtml(o)}</button>`).join('')}</div>
           <p class="lad-feedback" data-feedback aria-live="polite"></p>
