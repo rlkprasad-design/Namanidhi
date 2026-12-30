@@ -363,6 +363,17 @@ const STRINGS = {
     en: (name, vice, from, to) => `${name}: the snake of ${vice}! Slid from ${from} to ${to}`,
     kn: (name, vice, from, to) => `${name}: ${vice} ಹಾವು! ${from} ರಿಂದ ${to} ಕ್ಕೆ ಜಾರಿದರು`,
   },
+  laddersZoomFit: { te: 'అందరు ఆటగాళ్ళను చూపించు / పూర్తి బోర్డు', en: 'Show all players close up / full board', kn: 'ಎಲ್ಲ ಆಟಗಾರರನ್ನು ಹತ್ತಿರದಿಂದ ತೋರಿಸಿ / ಪೂರ್ಣ ಬೋರ್ಡ್' },
+  laddersDeserve: {
+    te: (name, virtue) => `${name}: ${virtue} నిచ్చెన ఎక్కాలంటే అర్హత కావాలి. సరైన జవాబు చెప్పండి.`,
+    en: (name, virtue) => `${name}: the ladder of ${virtue} is climbed only by those who deserve it. Answer correctly.`,
+    kn: (name, virtue) => `${name}: ${virtue} ಏಣಿಯನ್ನು ಅರ್ಹರು ಮಾತ್ರ ಏರಬಹುದು. ಸರಿಯಾದ ಉತ್ತರ ಹೇಳಿ.`,
+  },
+  laddersNotYet: {
+    te: (name, virtue) => `${name}: ఇంకా అర్హత రాలేదు. ${virtue} నిచ్చెన ఎక్కలేదు.`,
+    en: (name, virtue) => `${name}: not yet deserved. The ladder of ${virtue} stays below you.`,
+    kn: (name, virtue) => `${name}: ಇನ್ನೂ ಅರ್ಹತೆ ಬಂದಿಲ್ಲ. ${virtue} ಏಣಿ ಏರಲಾಗಲಿಲ್ಲ.`,
+  },
   laddersAvoidBite: {
     te: (vice) => `${vice} పాము తలపై ఆగారు. సరైన జవాబు చెప్తే కాటు నుండి తప్పించుకోవచ్చు.`,
     en: (vice) => `You stopped on the snake of ${vice}. Answer correctly to escape the bite.`,
