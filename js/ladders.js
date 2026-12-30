@@ -169,7 +169,7 @@ async function loadGamePool(ctx, lang) {
   let packs = [];
   try {
     const [stotrams, sai] = await Promise.all([ctx.loadStotrams(lang), ctx.loadSaiSatcharitra(lang)]);
-    packs = [...stotrams, ...sai].map((p) => p.entries).filter((e) => Array.isArray(e) && e.length);
+    packs = [...stotrams, ...sai].map((p) => (Array.isArray(p.entries) ? p.entries.map((e) => ({ ...e, group: `pack-${p.id}` })) : [])).filter((e) => e.length);
   } catch { /* fall back to the main bank alone */ }
   const seen = new Set(base.map((e) => e.word));
   const out = base.slice();
@@ -323,6 +323,7 @@ function runGame(ctx, game) {
           <button type="button" class="lad-zbtn" data-zin aria-label="${t('laddersZoomIn')}">+</button>
           <button type="button" class="lad-zbtn" data-zout aria-label="${t('laddersZoomOut')}">&minus;</button>
           <button type="button" class="lad-zbtn" data-zfind aria-label="${t('laddersZoomFind')}">&#9678;</button>
+          <button type="button" class="lad-zbtn" data-zfit aria-label="${t('laddersZoomFit')}" aria-pressed="false">&#128101;</button>
         </div>
         <div class="lad-pan" data-pan>
         <div class="lad-board" data-board>
@@ -448,11 +449,14 @@ function runGame(ctx, game) {
     uz.y = py - cy * uz.s;
     applyUserZoom();
   }
+  function manual() { if (follow) { follow = false; fitBtn.classList.remove('on'); fitBtn.setAttribute('aria-pressed', 'false'); } }
   function zoomButton(factor) {
+    manual();
     const r = boardEl.getBoundingClientRect();
     zoomAt(r.width / 2, r.height / 2, uz.s * factor);
   }
   function focusOn(player) {
+    manual();
     const w = tokenEls[player.index];
     const r = boardEl.getBoundingClientRect();
     const tr = w.getBoundingClientRect();
@@ -464,6 +468,45 @@ function runGame(ctx, game) {
     uz.y = r.height / 2 - cy * uz.s;
     applyUserZoom();
   }
+  // Optional: keep every player in view at the best zoom that covers them all.
+  // Switched off, the player is back on the fuller layout and zooms by hand.
+  const fitBtn = screen.querySelector('[data-zfit]');
+  let follow = false;
+  let fitTimer = null;
+  function fitPlayers() {
+    const r = boardEl.getBoundingClientRect();
+    if (!r.width) return;
+    const pts = players.map((_, i) => {
+      const tr = tokenEls[i].getBoundingClientRect();
+      return { x: (tr.left + tr.width / 2 - r.left - uz.x) / uz.s, y: (tr.top + tr.height / 2 - r.top - uz.y) / uz.s };
+    }).filter((p) => p.y < r.height * 1.02);   // players still at the start are off the board
+    if (!pts.length) { uz.s = 1; applyUserZoom(); return; }
+    const x0 = Math.min(...pts.map((p) => p.x)); const x1 = Math.max(...pts.map((p) => p.x));
+    const y0 = Math.min(...pts.map((p) => p.y)); const y1 = Math.max(...pts.map((p) => p.y));
+    const padX = r.width * 0.12; const padY = r.height * 0.07;   // about a square and a half around them
+    const bw = x1 - x0 + 2 * padX; const bh = y1 - y0 + 2 * padY;
+    const ns = Math.min(2.4, Math.max(1, Math.min(r.width / bw, r.height / bh)));
+    uz.s = ns;
+    uz.x = r.width / 2 - ((x0 + x1) / 2) * ns;
+    uz.y = r.height / 2 - ((y0 + y1) / 2) * ns;
+    panEl.classList.add('anim');
+    applyUserZoom();
+    setTimeout(() => panEl.classList.remove('anim'), 800);
+  }
+  function scheduleFit() {
+    if (!follow) return;
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(() => { if (alive()) fitPlayers(); }, config.fade ? 1000 : 150);
+  }
+  function setFollow(on) {
+    follow = on;
+    fitBtn.classList.toggle('on', on);
+    fitBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { localStorage.setItem('namanidhi.laddersFollow', on ? '1' : '0'); } catch { /* ignore */ }
+    if (on) fitPlayers();
+    else { uz.s = 1; panEl.classList.add('anim'); applyUserZoom(); setTimeout(() => panEl.classList.remove('anim'), 800); }
+  }
+  fitBtn.addEventListener('click', () => setFollow(!follow));
   screen.querySelector('[data-zin]').addEventListener('click', () => zoomButton(1.5));
   screen.querySelector('[data-zout]').addEventListener('click', () => zoomButton(1 / 1.5));
   screen.querySelector('[data-zfind]').addEventListener('click', () => focusOn(players[current]));
@@ -479,6 +522,7 @@ function runGame(ctx, game) {
     };
     boardEl.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      manual();
       ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { boardEl.setPointerCapture(e.pointerId); } catch { /* ignore */ }
       if (ptrs.size === 2) {
@@ -706,6 +750,7 @@ function runGame(ctx, game) {
     while (alive()) {
       const player = players[current];
       renderPlayers();
+      scheduleFit();
       const need = board.size - player.pos;
       say(need <= 6 && player.pos > 0 ? t('laddersNeedExact', player.name, need) : t('laddersYourTurn', player.name));
       const roll = await rollFor(player);
@@ -731,9 +776,25 @@ function runGame(ctx, game) {
       if (effect.type === 'ladder') {
         const l = board.raw.ladders.find((x) => x.id === effect.id);
         const from = player.pos;
-        await flash(player, { line: t('laddersLadderMsg', player.name, nameOf(l), from, effect.to), ms: 2300, named: false });
-        await jump(player, effect.to);
-        await announceChakras(player);
+        let climbs = true;
+        if (l.ask) {
+          // The higher ladders must be deserved: a question first.
+          await flash(player, { line: t('laddersDeserve', player.name, nameOf(l)), ms: 2200, named: false });
+          if (!alive()) return;
+          revealAll = true;
+          applyFade();
+          const right = await ask(player, { difficulty: l.ask }, '');
+          if (!alive()) return;
+          revealAll = false;
+          applyFade();
+          climbs = right !== false;
+          if (!climbs) await flash(player, { line: t('laddersNotYet', player.name, nameOf(l)), ms: 2200, named: false });
+        }
+        if (climbs) {
+          await flash(player, { line: t('laddersLadderMsg', player.name, nameOf(l), from, effect.to), ms: 2300, named: false });
+          await jump(player, effect.to);
+          await announceChakras(player);
+        }
         if (!alive()) return;
       } else if (effect.type === 'snake') {
         const s = board.raw.snakes.find((x) => x.id === effect.id);
