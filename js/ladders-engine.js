@@ -170,6 +170,17 @@ function similarNames(word, pool, taken, rng, count) {
   return picks;
 }
 
+// Names that belong together. Options are drawn from the same group as the
+// right answer, so they feel related. `group` is set by the game for the
+// packs; the main bank uses its `source`.
+const SOURCE_GROUPS = {
+  mahabharata: 'mahabharata', ramayana: 'ramayana', bhagavatam: 'purana', purana: 'purana',
+  ganesha: 'family', karthikeya: 'family', shiva_family: 'family', kshetram: 'kshetram', bhakti: 'bhakti',
+};
+export function groupOf(e) {
+  return e.group || SOURCE_GROUPS[e.source] || null;
+}
+
 // A multiple-choice question: the meaning is the clue, the options are names.
 //
 //   difficulty  'easy' | 'medium' | 'difficult', or null for any difficulty.
@@ -207,17 +218,30 @@ export function buildQuestion(pool, difficulty, used, rng = Math.random, opts = 
   const taken = new Set([entry.word]);
   const wrong = [];
 
+  const g = groupOf(entry);
+  const kin = (list) => (g ? list.filter((e) => groupOf(e) === g) : []);
   if (confusing) {
     const slips = shuffle(spellingVariants(entry.word).filter((v) => !realWords.has(v)), rng).slice(0, 2);
     slips.forEach((v) => { taken.add(v); wrong.push(v); });
     const want = optionCount - 1 - wrong.length;
-    similarNames(entry.word, pool.filter((e) => e.meaning !== entry.meaning), taken, rng, want)
-      .forEach((w) => { taken.add(w); wrong.push(w); });
+    const pool2 = pool.filter((e) => e.meaning !== entry.meaning);
+    // look-alike names from the same group first, then from anywhere
+    similarNames(entry.word, kin(pool2), taken, rng, want).forEach((w) => { taken.add(w); wrong.push(w); });
+    if (wrong.length < optionCount - 1) {
+      similarNames(entry.word, pool2, taken, rng, optionCount - 1 - wrong.length).forEach((w) => { taken.add(w); wrong.push(w); });
+    }
   } else {
+    // same group and tier first, then same group, then same tier, then the rest
     const others = pool.filter((e) => e.word !== entry.word && e.meaning !== entry.meaning);
-    const sameTier = shuffle(others.filter((e) => e.difficulty === entry.difficulty), rng);
-    const rest = shuffle(others.filter((e) => e.difficulty !== entry.difficulty), rng);
-    for (const e of [...sameTier, ...rest]) {
+    const inGroup = new Set(kin(others));
+    const tier = (e) => e.difficulty === entry.difficulty;
+    const tiers = [
+      shuffle(others.filter((e) => inGroup.has(e) && tier(e)), rng),
+      shuffle(others.filter((e) => inGroup.has(e) && !tier(e)), rng),
+      shuffle(others.filter((e) => !inGroup.has(e) && tier(e)), rng),
+      shuffle(others.filter((e) => !inGroup.has(e) && !tier(e)), rng),
+    ];
+    for (const e of tiers.flat()) {
       if (wrong.length >= optionCount - 1) break;
       if (taken.has(e.word)) continue;
       taken.add(e.word);

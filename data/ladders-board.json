@@ -198,6 +198,7 @@
   },
   {
    "id": "shraddha",
+   "ask": "medium",
    "foot": 61,
    "top": 85,
    "name": {
@@ -213,6 +214,7 @@
   },
   {
    "id": "bhakti",
+   "ask": "medium",
    "foot": 72,
    "top": 90,
    "name": {
@@ -228,6 +230,7 @@
   },
   {
    "id": "japa",
+   "ask": "medium",
    "foot": 76,
    "top": 92,
    "name": {
@@ -243,6 +246,7 @@
   },
   {
    "id": "sharanagati",
+   "ask": "difficult",
    "foot": 99,
    "top": 105,
    "name": {
